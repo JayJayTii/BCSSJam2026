@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://uc1blod7fh8j"]
+
+[ext_resource type="PackedScene" uid="uid://c07c5dmbdt8mc" path="res://player.tscn" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://qnkhl4giidm2" path="res://world1.tscn" id="2_e2o6t"]
+
+[node name="Game" type="Node2D" unique_id=1128685812]
+
+[node name="Player" parent="." unique_id=210275311 instance=ExtResource("1_80nbo")]
+
+[node name="World1" parent="." unique_id=1823944839 instance=ExtResource("2_e2o6t")]
+position = Vector2(-479, 20)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=695708355]
