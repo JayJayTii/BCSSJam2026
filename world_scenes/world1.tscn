@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://qnkhl4giidm2"]
 
-[ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://collision_polygon_2d.gd" id="1_rf4cw"]
+[ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://scripts/collision_polygon_2d.gd" id="1_rf4cw"]
 
 [node name="World1" type="Node2D" unique_id=967180841]
 
