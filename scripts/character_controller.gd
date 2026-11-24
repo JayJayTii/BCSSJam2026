@@ -16,9 +16,14 @@ var coyoteTracker:float
 var onFloor:bool
 
 var dashing:bool
+
 var throwRecoilDist:float = 100
 var throwRecoilSpeed:float = 1000
 var throwRecoilVelocityMod:float = 0.7
+
+var holdingTheo:bool = true
+@onready var Theo:Node2D = $"../Theo/CharacterBody2D"
+var throwStartDist:float = 50
 
 
 func _ready() -> void:
@@ -26,20 +31,28 @@ func _ready() -> void:
 
 
 ##[param direction] gets normalised. [param carryThrough] is the percentage of velocity from the dash that will be maintained
-func dash(direction: Vector2, distance: float, speed: float, carryThrough:float):
+func dash(character: CharacterBody2D, direction: Vector2, distance: float, speed: float, carryThrough:float):
 	
 	if zeroG:
-		velocity += speed * direction.normalized() 
+		character.velocity += speed * direction.normalized() 
 	else:
-		velocity = speed * direction.normalized()
+		character.velocity = speed * direction.normalized()
 	
-	dashing = true
+	character.dashing = true
 	
 	var dashTime = distance/speed
 	await get_tree().create_timer(dashTime).timeout
 	
-	dashing = false
-	velocity = velocity * carryThrough
+	character.dashing = false
+	character.velocity = character.velocity * carryThrough
+
+
+
+func throw(direction: Vector2, distance: float, speed: float, carryThrough:float):
+	Theo.position = (position + direction.normalized() * throwStartDist)
+	dash(Theo,direction,distance,speed,carryThrough)
+
+
 
 
 func _physics_process(delta: float) -> void:
@@ -55,13 +68,13 @@ func _physics_process(delta: float) -> void:
 	else:
 		coyoteTracker += delta
 		onFloor = (coyoteTracker < coyoteMax)
-		
 	
 	
 	
 	
-	if Input.is_action_just_pressed("throw"):
-		dash(-get_local_mouse_position(), throwRecoilDist, throwRecoilSpeed, throwRecoilVelocityMod)
+	if Input.is_action_just_pressed("throw") and holdingTheo:
+		dash(self, -get_local_mouse_position(), throwRecoilDist, throwRecoilSpeed, throwRecoilVelocityMod)
+		throw(get_local_mouse_position(), throwRecoilDist, throwRecoilSpeed, throwRecoilVelocityMod)
 	
 	
 	
@@ -82,8 +95,7 @@ func _physics_process(delta: float) -> void:
 			forces += GRAVITYSTRENGTH
 			
 			#The stuff that should happen on floor
-			
-			if coyoteTracker < coyoteMax:
+			if onFloor:
 				
 				#Ground friction
 				forces.x += -FRICTION * velocity.x
