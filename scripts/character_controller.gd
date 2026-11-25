@@ -6,7 +6,7 @@ const JUMP_FORCE = -1500.0
 const AIR_RESISTANCE = 0.01
 const FRICTION = 0.2
 
-const GRAVITYSTRENGTH:Vector2 = Vector2(0,100)
+const GRAVITY_STRENGTH:Vector2 = Vector2(0,100)
 var zeroG:bool = false
 
 var forces:Vector2
@@ -31,26 +31,22 @@ func _ready() -> void:
 
 
 ##[param direction] gets normalised. [param carryThrough] is the percentage of velocity from the dash that will be maintained
-func dash(character: CharacterBody2D, direction: Vector2, distance: float, speed: float, carryThrough:float):
+func dash(direction: Vector2, distance: float, speed: float, carryThrough:float):
 	
 	if zeroG:
-		character.velocity += speed * direction.normalized() 
+		velocity += speed * direction.normalized() 
 	else:
-		character.velocity = speed * direction.normalized()
+		velocity = speed * direction.normalized()
 	
-	character.dashing = true
+	dashing = true
 	
 	var dashTime = distance/speed
 	await get_tree().create_timer(dashTime).timeout
 	
-	character.dashing = false
-	character.velocity = character.velocity * carryThrough
+	dashing = false
+	velocity = velocity * carryThrough
 
 
-
-func throw(direction: Vector2, distance: float, speed: float, carryThrough:float):
-	Theo.position = (position + direction.normalized() * throwStartDist)
-	dash(Theo,direction,distance,speed,carryThrough)
 
 
 
@@ -73,10 +69,15 @@ func _physics_process(delta: float) -> void:
 	
 	
 	if Input.is_action_just_pressed("throw") and holdingTheo:
-		dash(self, -get_local_mouse_position(), throwRecoilDist, throwRecoilSpeed, throwRecoilVelocityMod)
-		throw(get_local_mouse_position(), throwRecoilDist, throwRecoilSpeed, throwRecoilVelocityMod)
+		dash(-get_local_mouse_position(), throwRecoilDist, throwRecoilSpeed, throwRecoilVelocityMod)
+		
+		Theo.position = (position + get_local_mouse_position().normalized() * throwStartDist)
+		Theo.throw()
 	
 	
+	
+	#Resets because active forces should be applied each tick
+	forces = Vector2(0,0)
 	
 	if zeroG:
 		pass
@@ -88,11 +89,9 @@ func _physics_process(delta: float) -> void:
 			pass
 		
 		else:
-			#Resets because active forces should be applied each tick
-			forces = Vector2(0,0)
 			
 			# Add the gravity.
-			forces += GRAVITYSTRENGTH
+			forces += GRAVITY_STRENGTH
 			
 			#The stuff that should happen on floor
 			if onFloor:
@@ -112,8 +111,9 @@ func _physics_process(delta: float) -> void:
 			
 			#Air resistance
 			forces += - AIR_RESISTANCE * velocity
-			
-			#Apply f = ma
-			velocity += forces * delta * 60
+		
+	#Regardless of gravity, but in zero g adding directly to velocity is also fine
+	#Apply f = ma
+	velocity += forces * delta * 60
 	
 	move_and_slide()
