@@ -8,6 +8,4 @@
 [node name="Player" parent="." unique_id=210275311 instance=ExtResource("1_80nbo")]
 
 [node name="World1" parent="." unique_id=1823944839 instance=ExtResource("2_e2o6t")]
-position = Vector2(-479, 20)
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=695708355]
+position = Vector2(-479, 12)

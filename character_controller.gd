@@ -8,8 +8,6 @@ func _ready() -> void:
 	floor_snap_length = 5 # to stop bouncing when moving down slopes
 
 func _physics_process(delta: float) -> void:
-	print(up_direction)
-	print(floor_max_angle)
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
