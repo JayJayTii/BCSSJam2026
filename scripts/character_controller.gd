@@ -22,7 +22,7 @@ var throwRecoilSpeed:float = 1000
 var throwRecoilVelocityMod:float = 0.7
 
 var holdingTheo:bool = true
-@onready var Theo:Node2D = $"../Theo/CharacterBody2D"
+@onready var Theo:Node2D = $"../Theo/TheoCharacterBody2D"
 var throwStartDist:float = 50
 
 

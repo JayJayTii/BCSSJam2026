@@ -11,10 +11,10 @@ var zeroG:bool = false
 var dashing:bool
 var independentTheo:bool = true
 
-@onready var selfSprite:Sprite2D = $"../../CharacterBody2D/Sprite2D"
-@onready var selfCollider:CollisionShape2D = $"../../CharacterBody2D/CollisionShape2D"
+@onready var selfSprite:Sprite2D = $"../../PlayerCharacterBody2D/Sprite2D"
+@onready var selfCollider:CollisionShape2D = $"../../PlayerCharacterBody2D/CollisionShape2D"
 
-@onready var playerBody:CharacterBody2D = $"../../CharacterBody2D"
+@onready var playerBody:CharacterBody2D = $"../../PlayerCharacterBody2D"
 
 var throwDist:float = 100
 var throwSpeed:float = 1000

@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://qnkhl4giidm2"]
 
-[ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://collision_polygon_2d.gd" id="1_rf4cw"]
+[ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://scripts/collision_polygon_2d.gd" id="1_rf4cw"]
 [ext_resource type="Texture2D" uid="uid://cgpu8jgvjp86n" path="res://stars.png" id="2_7dtx0"]
+[ext_resource type="PackedScene" uid="uid://jdva4uoq7udu" path="res://prefabs/camera_zoom_trigger.tscn" id="3_s113l"]
 
 [sub_resource type="Gradient" id="Gradient_rf4cw"]
 offsets = PackedFloat32Array(0.021634616, 0.29567307, 0.6754808, 1)
@@ -15,11 +16,12 @@ gradient = SubResource("Gradient_rf4cw")
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=280986317]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1653601204]
-position = Vector2(-27, -11)
-polygon = PackedVector2Array(-405, 19, 565, 19, 1984, 1591, 892, 1661, -313, 1357)
+position = Vector2(314.5732, 635.417)
+polygon = PackedVector2Array(-548.57324, -627.417, -82.57321, -627.417, 477.4268, -699.417, 917.42676, -699.417, 917.42676, -787.417, 3765.4268, -979.417, 3701.4268, 756.583, -654.57324, 710.583, -2194.5732, 884.583, -2210.5732, -1427.417, -674.57324, -1283.417, -674.57324, -787.417, -642.57324, -707.417)
 script = ExtResource("1_rf4cw")
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=812321461]
+scroll_ignore_camera_zoom = true
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground" unique_id=2080784903]
 z_index = -100
@@ -74,3 +76,13 @@ scale = Vector2(2.05, 2.05)
 texture = ExtResource("2_7dtx0")
 region_enabled = true
 region_rect = Rect2(0, 0, 10000, 5000)
+
+[node name="CameraZoomTrigger" parent="." unique_id=928118441 instance=ExtResource("3_s113l")]
+position = Vector2(208, -48)
+scale = Vector2(2.7248309, 6.7934537)
+metadata/zoom = 0.5
+
+[node name="CameraZoomTrigger2" parent="." unique_id=1131577889 instance=ExtResource("3_s113l")]
+position = Vector2(520, -80.00001)
+scale = Vector2(2.7248309, 6.7934537)
+metadata/zoom = 3.0
