@@ -70,6 +70,7 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("throw") and holdingTheo:
 		dash(-get_local_mouse_position(), throwRecoilDist, throwRecoilSpeed, throwRecoilVelocityMod)
+		holdingTheo = false
 		
 		Theo.position = (position + get_local_mouse_position().normalized() * throwStartDist)
 		Theo.throw()
