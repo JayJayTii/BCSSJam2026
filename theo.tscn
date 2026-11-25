@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://5rsjtelrlwxf"]
+
+[ext_resource type="Script" uid="uid://baqo1x36rq2xj" path="res://scripts/theo_controller.gd" id="1_6tmvu"]
+[ext_resource type="Texture2D" uid="uid://dyfg0sewuc478" path="res://icon.svg" id="1_aggxl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sweqy"]
+radius = 25.0
+
+[node name="Theo" type="Node2D" unique_id=48088880]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=464826102]
+script = ExtResource("1_6tmvu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=757607469]
+shape = SubResource("CircleShape2D_sweqy")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=616826966]
+scale = Vector2(0.375, 0.375)
+texture = ExtResource("1_aggxl")

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://qnkhl4giidm2"]
 
+<<<<<<< HEAD:world1.tscn
 [ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://collision_polygon_2d.gd" id="1_rf4cw"]
 [ext_resource type="Texture2D" uid="uid://cgpu8jgvjp86n" path="res://stars.png" id="2_7dtx0"]
 
@@ -9,6 +10,9 @@ colors = PackedColorArray(0.038508646, 0.04715494, 0.16751733, 1, 0.003921569, 0
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_rf4cw"]
 gradient = SubResource("Gradient_rf4cw")
+=======
+[ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://scripts/collision_polygon_2d.gd" id="1_rf4cw"]
+>>>>>>> 0a6c4cbc2d67147188d0f214d990aaf5d36ef32c:world_scenes/world1.tscn
 
 [node name="World1" type="Node2D" unique_id=967180841]
 
