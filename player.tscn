@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c07c5dmbdt8mc"]
 
-[ext_resource type="Script" uid="uid://bkhk3wc6v0uv5" path="res://scripts/character_controller.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://bkhk3wc6v0uv5" path="res://scripts/character_controller.gd" id="1_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://dlywk7qjgjlen" path="res://square.png" id="2_i3pqv"]
 [ext_resource type="PackedScene" uid="uid://5rsjtelrlwxf" path="res://theo.tscn" id="3_i3pqv"]
 
@@ -9,7 +9,7 @@
 [node name="Player" type="Node2D" unique_id=1563478982]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=757085362]
-script = ExtResource("1_onrkg")
+script = ExtResource("1_i3pqv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=497661735]
 shape = SubResource("CapsuleShape2D_e2o6t")
@@ -18,5 +18,8 @@ shape = SubResource("CapsuleShape2D_e2o6t")
 position = Vector2(0, 4.7683716e-07)
 scale = Vector2(20, 32)
 texture = ExtResource("2_i3pqv")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=402195757]
+position_smoothing_enabled = true
 
 [node name="Theo" parent="." unique_id=48088880 instance=ExtResource("3_i3pqv")]

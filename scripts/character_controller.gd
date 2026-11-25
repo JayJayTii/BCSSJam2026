@@ -56,7 +56,6 @@ func _physics_process(delta: float) -> void:
 	#Get joystick direction
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")	
 	
-	
 	#Be a lil generous with the whole on floor thing
 	if is_on_floor():
 		coyoteTracker = 0
