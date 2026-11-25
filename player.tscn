@@ -2,24 +2,27 @@
 
 [ext_resource type="Script" uid="uid://bkhk3wc6v0uv5" path="res://scripts/character_controller.gd" id="1_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://dlywk7qjgjlen" path="res://square.png" id="2_i3pqv"]
+[ext_resource type="Script" uid="uid://dei52a3i8wvk6" path="res://scripts/camera.gd" id="3_hqtel"]
 [ext_resource type="PackedScene" uid="uid://5rsjtelrlwxf" path="res://theo.tscn" id="3_i3pqv"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e2o6t"]
 
 [node name="Player" type="Node2D" unique_id=1563478982]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=757085362]
+[node name="PlayerCharacterBody2D" type="CharacterBody2D" parent="." unique_id=757085362]
 script = ExtResource("1_i3pqv")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=497661735]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCharacterBody2D" unique_id=497661735]
 shape = SubResource("CapsuleShape2D_e2o6t")
 
-[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1162602858]
+[node name="Sprite2D" type="Sprite2D" parent="PlayerCharacterBody2D" unique_id=1162602858]
 position = Vector2(0, 4.7683716e-07)
 scale = Vector2(20, 32)
 texture = ExtResource("2_i3pqv")
 
-[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=402195757]
+[node name="Camera2D" type="Camera2D" parent="PlayerCharacterBody2D" unique_id=402195757]
+zoom = Vector2(2.07, 2.07)
 position_smoothing_enabled = true
+script = ExtResource("3_hqtel")
 
 [node name="Theo" parent="." unique_id=48088880 instance=ExtResource("3_i3pqv")]

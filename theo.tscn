@@ -8,12 +8,12 @@ radius = 25.0
 
 [node name="Theo" type="Node2D" unique_id=48088880]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=464826102]
+[node name="TheoCharacterBody2D" type="CharacterBody2D" parent="." unique_id=464826102]
 script = ExtResource("1_6tmvu")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=757607469]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TheoCharacterBody2D" unique_id=757607469]
 shape = SubResource("CircleShape2D_sweqy")
 
-[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=616826966]
+[node name="Sprite2D" type="Sprite2D" parent="TheoCharacterBody2D" unique_id=616826966]
 scale = Vector2(0.375, 0.375)
 texture = ExtResource("1_aggxl")
