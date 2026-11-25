@@ -11,10 +11,12 @@ var zeroG:bool = false
 var dashing:bool
 var independentTheo:bool = true
 
-@onready var selfSprite:Sprite2D = $"../../PlayerCharacterBody2D/Sprite2D"
-@onready var selfCollider:CollisionShape2D = $"../../PlayerCharacterBody2D/CollisionShape2D"
+@onready var selfSprite:Sprite2D = $Sprite2D
+@onready var selfCollider:CollisionShape2D = $CollisionShape2D
+@onready var pickupDetector:Area2D = $pickUp
 
 @onready var playerBody:CharacterBody2D = $"../../PlayerCharacterBody2D"
+var pickReady:bool = false
 
 var throwDist:float = 100
 var throwSpeed:float = 1000
@@ -23,7 +25,6 @@ var throwVelocityMod:float = 0.7
 ##[param direction] gets normalised. [param carryThrough] is the percentage of velocity from the dash that will be maintained
 func dash(direction: Vector2, distance: float, speed: float, carryThrough:float):
 	
-	print_debug(direction)
 	if zeroG:
 		velocity += speed * direction.normalized() 
 	else:
@@ -36,16 +37,20 @@ func dash(direction: Vector2, distance: float, speed: float, carryThrough:float)
 	
 	dashing = false
 	velocity = velocity * carryThrough
-	
+
+
 func pickUp():
 	independentTheo = false
 	selfSprite.visible = false
 	selfCollider.disabled = true
 	
+	playerBody.holdingTheo = true
+	
 func throw():
 	independentTheo = true
 	selfSprite.visible = true
 	selfCollider.disabled = false
+	pickReady = false
 	
 	dash(- position.direction_to(playerBody.position), throwDist, throwSpeed, throwVelocityMod)
 
@@ -56,6 +61,11 @@ func _physics_process(delta: float) -> void:
 		
 		#Resets because active forces should be applied each tick
 		forces = Vector2(0,0)
+		
+		if playerBody in pickupDetector.get_overlapping_bodies() and pickReady:
+			pickUp()
+		else:
+			pickReady = true
 		
 		
 		if zeroG:

@@ -4,7 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://dyfg0sewuc478" path="res://icon.svg" id="1_aggxl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sweqy"]
-radius = 25.0
+radius = 23.021729
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2yx42"]
+radius = 38.052597
 
 [node name="Theo" type="Node2D" unique_id=48088880]
 
@@ -17,3 +20,8 @@ shape = SubResource("CircleShape2D_sweqy")
 [node name="Sprite2D" type="Sprite2D" parent="TheoCharacterBody2D" unique_id=616826966]
 scale = Vector2(0.375, 0.375)
 texture = ExtResource("1_aggxl")
+
+[node name="pickUp" type="Area2D" parent="TheoCharacterBody2D" unique_id=1926290986]
+
+[node name="pickUpRange" type="CollisionShape2D" parent="TheoCharacterBody2D/pickUp" unique_id=602952324]
+shape = SubResource("CircleShape2D_2yx42")
