@@ -45,6 +45,7 @@ func pickUp():
 	pickupDetector.get_child(0).set_deferred("disabled", true)
 	
 	playerBody.holdingTheo = true
+	playerBody.reeling = false
 	playerBody.selfSprite.texture = playerBody.withTheoSprite
 	
 func throw():
@@ -62,12 +63,12 @@ func _on_pick_up_body_entered(body: Node2D) -> void:
 	if body == playerBody:
 		pickUp()
 
+func add_impulse(impulse: Vector2) -> void:
+	forces += impulse
+
 func _physics_process(delta: float) -> void:
 	
 	if independentTheo:
-		#Resets because active forces should be applied each tick
-		forces = Vector2(0,0)
-		
 		if zeroG:
 			pass
 		else:
@@ -91,3 +92,6 @@ func _physics_process(delta: float) -> void:
 		
 		move_and_slide()
 		selfSprite.rotation += velocity.x / 400
+	
+	#Resets because active forces should be applied each tick
+	forces = Vector2(0,0)
