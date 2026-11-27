@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlywk7qjgjlen"
-path="res://.godot/imported/square.png-51b8b31f216285d75f625619e7157806.ctex"
+uid="uid://cwstrph407ys0"
+path="res://.godot/imported/madeline_side_no_theo.png-83984fed5f4d309545f003cfedae70e6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://square.png"
-dest_files=["res://.godot/imported/square.png-51b8b31f216285d75f625619e7157806.ctex"]
+source_file="res://assets/madeline_side_no_theo.png"
+dest_files=["res://.godot/imported/madeline_side_no_theo.png-83984fed5f4d309545f003cfedae70e6.ctex"]
 
 [params]
 

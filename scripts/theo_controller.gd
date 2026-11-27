@@ -4,9 +4,9 @@ extends CharacterBody2D
 var forces:Vector2
 
 const AIR_RESISTANCE = 0.01
-const FRICTION = 0.2
+const FRICTION = 0.3
 
-const GRAVITY_STRENGTH:Vector2 = Vector2(0,100)
+const GRAVITY_STRENGTH:Vector2 = Vector2(0,20)
 var zeroG:bool = false
 var dashing:bool
 var independentTheo:bool = true
@@ -16,7 +16,6 @@ var independentTheo:bool = true
 @onready var pickupDetector:Area2D = $pickUp
 
 @onready var playerBody:CharacterBody2D = $"../../PlayerCharacterBody2D"
-var pickReady:bool = false
 
 var throwDist:float = 100
 var throwSpeed:float = 1000
@@ -42,35 +41,35 @@ func dash(direction: Vector2, distance: float, speed: float, carryThrough:float)
 func pickUp():
 	independentTheo = false
 	selfSprite.visible = false
-	selfCollider.disabled = true
+	selfCollider.set_deferred("disabled", true)
+	pickupDetector.get_child(0).set_deferred("disabled", true)
 	
 	playerBody.holdingTheo = true
+	playerBody.selfSprite.texture = playerBody.withTheoSprite
 	
 func throw():
 	independentTheo = true
 	selfSprite.visible = true
 	selfCollider.disabled = false
-	pickReady = false
-	
 	dash(- position.direction_to(playerBody.position), throwDist, throwSpeed, throwVelocityMod)
+	
+	pickupDetector.get_child(0).set_deferred("disabled", true)
+	await get_tree().create_timer(0.5).timeout
+	pickupDetector.get_child(0).set_deferred("disabled", false)
+	
 
+func _on_pick_up_body_entered(body: Node2D) -> void:
+	if body == playerBody:
+		pickUp()
 
 func _physics_process(delta: float) -> void:
 	
 	if independentTheo:
-		
 		#Resets because active forces should be applied each tick
 		forces = Vector2(0,0)
 		
-		if playerBody in pickupDetector.get_overlapping_bodies() and pickReady:
-			pickUp()
-		else:
-			pickReady = true
-		
-		
 		if zeroG:
 			pass
-		
 		else:
 			
 			if dashing:
@@ -89,4 +88,6 @@ func _physics_process(delta: float) -> void:
 		
 		#Apply f = ma
 		velocity += forces * delta * 60
+		
 		move_and_slide()
+		selfSprite.rotation += velocity.x / 400

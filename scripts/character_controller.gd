@@ -1,12 +1,12 @@
 extends CharacterBody2D
 
-const SPEED = 100.0
-const JUMP_FORCE = -1500.0
+const SPEED = 50.0
+const JUMP_FORCE = -500.0
 
 const AIR_RESISTANCE = 0.01
-const FRICTION = 0.2
+const FRICTION = 0.3
 
-const GRAVITY_STRENGTH:Vector2 = Vector2(0,100)
+const GRAVITY_STRENGTH:Vector2 = Vector2(0,20)
 var zeroG:bool = false
 
 var forces:Vector2
@@ -17,14 +17,17 @@ var onFloor:bool
 
 var dashing:bool
 
-var throwRecoilDist:float = 100
-var throwRecoilSpeed:float = 1000
+var throwRecoilDist:float = 50
+var throwRecoilSpeed:float = 500
 var throwRecoilVelocityMod:float = 0.7
 
 var holdingTheo:bool = true
 @onready var Theo:Node2D = $"../Theo/TheoCharacterBody2D"
-var throwStartDist:float = 50
+@onready var selfSprite:Sprite2D = $"Sprite2D"
+var throwStartDist:float = 5
 
+var noTheoSprite = load("res://assets/madeline_side_no_theo.png")
+var withTheoSprite = load("res://assets/madeline_side_theo.png")
 
 func _ready() -> void:
 	floor_max_angle = 45
@@ -70,6 +73,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("throw") and holdingTheo:
 		dash(-get_local_mouse_position(), throwRecoilDist, throwRecoilSpeed, throwRecoilVelocityMod)
 		holdingTheo = false
+		selfSprite.texture = noTheoSprite
 		
 		Theo.position = (position + get_local_mouse_position().normalized() * throwStartDist)
 		Theo.throw()
@@ -115,5 +119,7 @@ func _physics_process(delta: float) -> void:
 	#Regardless of gravity, but in zero g adding directly to velocity is also fine
 	#Apply f = ma
 	velocity += forces * delta * 60
+	
+	selfSprite.flip_h = velocity.x < 0
 	
 	move_and_slide()
