@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bkhk3wc6v0uv5" path="res://scripts/character_controller.gd" id="1_i3pqv"]
 [ext_resource type="Script" uid="uid://dei52a3i8wvk6" path="res://scripts/camera.gd" id="3_hqtel"]
 [ext_resource type="PackedScene" uid="uid://5rsjtelrlwxf" path="res://theo.tscn" id="3_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://dmrro7vhva7po" path="res://assets/tether.png" id="4_hqtel"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e2o6t"]
 radius = 6.0
@@ -30,3 +31,10 @@ position_smoothing_enabled = true
 script = ExtResource("3_hqtel")
 
 [node name="Theo" parent="." unique_id=48088880 instance=ExtResource("3_i3pqv")]
+
+[node name="Tether" type="Line2D" parent="." unique_id=110947329]
+z_index = -1
+texture_repeat = 2
+width = 2.0
+texture = ExtResource("4_hqtel")
+texture_mode = 1

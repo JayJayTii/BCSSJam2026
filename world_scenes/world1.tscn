@@ -78,11 +78,11 @@ region_enabled = true
 region_rect = Rect2(0, 0, 10000, 5000)
 
 [node name="CameraZoomTrigger" parent="." unique_id=928118441 instance=ExtResource("3_s113l")]
-position = Vector2(311, -59)
+position = Vector2(389, -61)
 scale = Vector2(2.7248309, 6.7934537)
 metadata/zoom = 0.9
 
 [node name="CameraZoomTrigger2" parent="." unique_id=216336276 instance=ExtResource("3_s113l")]
 position = Vector2(172, -59)
 scale = Vector2(2.7248309, 6.7934537)
-metadata/zoom = 2.0
+metadata/zoom = 5.0

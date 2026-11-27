@@ -7,7 +7,7 @@
 radius = 5.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2yx42"]
-radius = 33.01515
+radius = 21.023796
 
 [node name="Theo" type="Node2D" unique_id=48088880]
 
