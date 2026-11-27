@@ -4,15 +4,16 @@ extends CharacterBody2D
 var forces:Vector2
 
 const AIR_RESISTANCE = 0.01
-const FRICTION = 0.2
+const FRICTION = 0.3
 
-const GRAVITY_STRENGTH:Vector2 = Vector2(0,100)
+const GRAVITY_STRENGTH:Vector2 = Vector2(0,20)
 var zeroG:bool = false
 var dashing:bool
 var independentTheo:bool = true
 
-@onready var selfSprite:Sprite2D = $"../../PlayerCharacterBody2D/Sprite2D"
-@onready var selfCollider:CollisionShape2D = $"../../PlayerCharacterBody2D/CollisionShape2D"
+@onready var selfSprite:Sprite2D = $Sprite2D
+@onready var selfCollider:CollisionShape2D = $CollisionShape2D
+@onready var pickupDetector:Area2D = $pickUp
 
 @onready var playerBody:CharacterBody2D = $"../../PlayerCharacterBody2D"
 
@@ -23,7 +24,6 @@ var throwVelocityMod:float = 0.7
 ##[param direction] gets normalised. [param carryThrough] is the percentage of velocity from the dash that will be maintained
 func dash(direction: Vector2, distance: float, speed: float, carryThrough:float):
 	
-	print_debug(direction)
 	if zeroG:
 		velocity += speed * direction.normalized() 
 	else:
@@ -36,31 +36,40 @@ func dash(direction: Vector2, distance: float, speed: float, carryThrough:float)
 	
 	dashing = false
 	velocity = velocity * carryThrough
-	
+
+
 func pickUp():
 	independentTheo = false
 	selfSprite.visible = false
-	selfCollider.disabled = true
+	selfCollider.set_deferred("disabled", true)
+	pickupDetector.get_child(0).set_deferred("disabled", true)
+	
+	playerBody.holdingTheo = true
+	playerBody.selfSprite.texture = playerBody.withTheoSprite
 	
 func throw():
 	independentTheo = true
 	selfSprite.visible = true
 	selfCollider.disabled = false
-	
 	dash(- position.direction_to(playerBody.position), throwDist, throwSpeed, throwVelocityMod)
+	
+	pickupDetector.get_child(0).set_deferred("disabled", true)
+	await get_tree().create_timer(0.5).timeout
+	pickupDetector.get_child(0).set_deferred("disabled", false)
+	
 
+func _on_pick_up_body_entered(body: Node2D) -> void:
+	if body == playerBody:
+		pickUp()
 
 func _physics_process(delta: float) -> void:
 	
 	if independentTheo:
-		
 		#Resets because active forces should be applied each tick
 		forces = Vector2(0,0)
 		
-		
 		if zeroG:
 			pass
-		
 		else:
 			
 			if dashing:
@@ -79,4 +88,6 @@ func _physics_process(delta: float) -> void:
 		
 		#Apply f = ma
 		velocity += forces * delta * 60
+		
 		move_and_slide()
+		selfSprite.rotation += velocity.x / 400
