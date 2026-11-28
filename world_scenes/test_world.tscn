@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://ccah6aqh18erb"]
+
+[ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://scripts/collision_polygon_2d.gd" id="1_w8xex"]
+[ext_resource type="PackedScene" uid="uid://c07c5dmbdt8mc" path="res://player.tscn" id="2_d1gd3"]
+
+[node name="TestWorld" type="Node2D" unique_id=1164587745]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2049210522]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=502149311]
+position = Vector2(301, 633)
+polygon = PackedVector2Array(-548.57324, -627.417, -82.57321, -627.417, 248, -764, -674.57324, -787.417, -642.57324, -707.417)
+script = ExtResource("1_w8xex")
+metadata/flipNormals = true
+
+[node name="Player" parent="." unique_id=1563478982 instance=ExtResource("2_d1gd3")]
+position = Vector2(4, -170)
+metadata/start_with_theo = false

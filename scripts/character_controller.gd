@@ -94,6 +94,7 @@ func doTetherDash (direction: Vector2, distance: float, speed: float, carryThrou
 
 
 func _ready() -> void:
+	theoEntered = self.get_parent().get_meta("start_with_theo", false)
 	if theoEntered:
 		selfSprite.texture = withTheoSprite
 	else:
