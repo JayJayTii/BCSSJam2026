@@ -6,6 +6,8 @@ const JUMP_FORCE = -500.0
 const AIR_RESISTANCE = 0.05
 const FRICTION = 0.3
 
+const CAMERA_OFFSET_X = 50
+
 const TETHER_MAX_LENGTH = 150
 const TETHER_STRENGTH = 25
 const REEL_STRENGTH = 25
@@ -32,6 +34,7 @@ var reelDist:float = 75
 var reelSpeed:float = 500
 var reelVelocityMod:float = 0.5
 
+var theoEntered:bool = false
 var holdingTheo:bool = true
 @onready var Theo:Node2D = $"../Theo/TheoCharacterBody2D"
 @onready var selfSprite:Sprite2D = $"Sprite2D"
@@ -41,6 +44,12 @@ var tweenNeeded:bool = false
 
 var noTheoSprite = load("res://assets/madeline_side_no_theo.png")
 var withTheoSprite = load("res://assets/madeline_side_theo.png")
+
+func spawnTheo():
+	Theo.position = (position + Vector2(1300,-400))
+	Theo.dash(Vector2(-1,-2), 0.01, 1200, 1)
+	Theo.selfSprite.visible = true
+	Theo.pickupDetector.get_child(0).set_deferred("disabled", false)
 
 ##[param direction] gets normalised. [param carryThrough] is the percentage of velocity from the dash that will be maintained
 func dash(direction: Vector2, distance: float, speed: float, carryThrough:float):
@@ -84,11 +93,23 @@ func doTetherDash (direction: Vector2, distance: float, speed: float, carryThrou
 		dash(direction, distance, speed, carryThrough)
 
 
+func _ready() -> void:
+	floor_max_angle = 45
+	if theoEntered:
+		selfSprite.texture = withTheoSprite
+	else:
+		selfSprite.texture = noTheoSprite
 
-func _process(_delta: float) -> void:
-	selfSprite.flip_h = velocity.x < 0
+var facingLeft:bool = false
+func _process(delta: float) -> void:
+	if absf(velocity.x) > 0.001:
+		facingLeft = velocity.x < 0
 	
-	if not holdingTheo:
+	selfSprite.flip_h = facingLeft
+	var curOffset = get_node("Camera2D").offset
+	get_node("Camera2D").offset = curOffset.lerp(Vector2(CAMERA_OFFSET_X * (-1 if facingLeft else 1), curOffset.y), 5 * delta)
+	
+	if not holdingTheo and theoEntered:
 		tether.points = [Theo.position, position]
 	else:
 		tether.points = []
@@ -136,9 +157,7 @@ func _physics_process(delta: float) -> void:
 		coyoteTracker += delta
 		onFloor = (coyoteTracker < coyoteMax)
 	
-	
-	#Theo throwing
-	if Input.is_action_just_pressed("throw"):
+	if Input.is_action_just_pressed("throw") and theoEntered:
 		if holdingTheo:
 			dash(-get_local_mouse_position(), throwRecoilDist, throwRecoilSpeed, throwRecoilVelocityMod)
 			Theo.position = (position + get_local_mouse_position().normalized() * throwStartDist)
@@ -172,15 +191,17 @@ func _physics_process(delta: float) -> void:
 			if onFloor:
 				forces.x -= FRICTION * velocity.x
 				forces.x += SPEED * direction.x
-				
-				if Input.is_action_just_pressed("jump"):
-					forces.y += JUMP_FORCE
 			
-			forces -= AIR_RESISTANCE * velocity
-			
-			
-			#Regardless of gravity, but in zero g adding directly to velocity is also fine
-			#Apply f = ma
-			velocity += forces * delta * 60
+			if Input.is_action_just_pressed("jump"):
+				forces.y += JUMP_FORCE
+		
+		forces -= AIR_RESISTANCE * velocity
+		
+	# handle tether
+	var tetherLength = (Theo.position - position).length()
+	if not holdingTheo and theoEntered and tetherLength > TETHER_MAX_LENGTH:
+		var impulse = TETHER_STRENGTH * (Theo.position - position).normalized()
+		forces += impulse
+		Theo.add_impulse(-impulse)
 	
 	move_and_slide()
