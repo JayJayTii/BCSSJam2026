@@ -44,6 +44,8 @@ func pickUp():
 	selfCollider.set_deferred("disabled", true)
 	pickupDetector.get_child(0).set_deferred("disabled", true)
 
+	if not playerBody.theoEntered:
+		playerBody.get_node("Camera2D").zoom_to(2)
 	playerBody.theoEntered = true
 	playerBody.holdingTheo = true
 	playerBody.reeling = false
@@ -58,7 +60,7 @@ func throw():
 	dash(- position.direction_to(playerBody.position), throwDist, throwSpeed, throwVelocityMod)
 	
 	pickupDetector.get_child(0).set_deferred("disabled", true)
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.2).timeout
 	pickupDetector.get_child(0).set_deferred("disabled", false)
 	
 
