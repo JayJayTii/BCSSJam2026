@@ -35,6 +35,6 @@ script = ExtResource("3_hqtel")
 [node name="Tether" type="Line2D" parent="." unique_id=110947329]
 z_index = -1
 texture_repeat = 2
-width = 2.0
+width = 3.0
 texture = ExtResource("4_hqtel")
 texture_mode = 1

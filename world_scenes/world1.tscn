@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://scripts/collision_polygon_2d.gd" id="1_rf4cw"]
 [ext_resource type="Texture2D" uid="uid://cgpu8jgvjp86n" path="res://assets/stars.png" id="2_7dtx0"]
 [ext_resource type="PackedScene" uid="uid://jdva4uoq7udu" path="res://prefabs/camera_zoom_trigger.tscn" id="3_s113l"]
-[ext_resource type="PackedScene" uid="uid://ngy5s0gpsn58" path="res://prefabs/0gZone.tscn" id="4_q8a3y"]
 
 [sub_resource type="Gradient" id="Gradient_rf4cw"]
 offsets = PackedFloat32Array(0.021634616, 0.29567307, 0.6754808, 1)
@@ -11,9 +10,6 @@ colors = PackedColorArray(0.038508646, 0.04715494, 0.16751733, 1, 0.003921569, 0
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_rf4cw"]
 gradient = SubResource("Gradient_rf4cw")
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_q8a3y"]
-size = Vector2(194, 194)
 
 [node name="World1" type="Node2D" unique_id=967180841]
 
@@ -90,12 +86,3 @@ metadata/zoom = 0.9
 position = Vector2(172, -59)
 scale = Vector2(2.7248309, 6.7934537)
 metadata/zoom = 5.0
-
-[node name="0gZone" parent="." unique_id=1810697687 instance=ExtResource("4_q8a3y")]
-position = Vector2(1050, -272)
-
-[node name="CollisionShape2D" parent="0gZone" index="0" unique_id=1440609244]
-position = Vector2(63, 23)
-shape = SubResource("RectangleShape2D_q8a3y")
-
-[editable path="0gZone"]
