@@ -129,9 +129,6 @@ func _physics_process(delta: float) -> void:
 	#Resets because active forces should be applied each tick
 	forces = Vector2(0,0)
 	
-	
-	
-	
 	# handle tether
 	var tetherLength = (Theo.position - position).length()
 	
@@ -196,12 +193,5 @@ func _physics_process(delta: float) -> void:
 				forces.y += JUMP_FORCE
 		
 		forces -= AIR_RESISTANCE * velocity
-		
-	# handle tether
-	var tetherLength = (Theo.position - position).length()
-	if not holdingTheo and theoEntered and tetherLength > TETHER_MAX_LENGTH:
-		var impulse = TETHER_STRENGTH * (Theo.position - position).normalized()
-		forces += impulse
-		Theo.add_impulse(-impulse)
 	
 	move_and_slide()

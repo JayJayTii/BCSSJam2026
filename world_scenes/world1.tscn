@@ -63,7 +63,7 @@ position = Vector2(2093, -501)
 
 [node name="CollisionShape2D" parent="0gZone" index="0" unique_id=1440609244]
 position = Vector2(63, 23)
-shape = SubResource("RectangleShape2D_q8a3y")
+shape = SubResource("RectangleShape2D_8oc6l")
 
 [connection signal="body_entered" from="TheoSpawner" to="TheoSpawner" method="_on_body_entered"]
 
