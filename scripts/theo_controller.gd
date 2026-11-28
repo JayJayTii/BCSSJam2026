@@ -49,6 +49,8 @@ func pickUp():
 	playerBody.reeling = false
 	playerBody.selfSprite.texture = playerBody.withTheoSprite
 	
+	playerBody.velocity = velocity + playerBody.velocity
+	
 func throw():
 	independentTheo = true
 	selfSprite.visible = true
