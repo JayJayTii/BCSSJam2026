@@ -47,9 +47,9 @@ func pickUp():
 	selfCollider.set_deferred("disabled", true)
 	pickupDetector.get_child(0).set_deferred("disabled", true)
 
-	if not playerBody.theoEntered:
-		var x = func doZoomOut(): playerBody.get_node("Camera2D").zoom_to(2)
-		get_tree().create_timer(1.5).timeout.connect(x)
+	#if not playerBody.theoEntered:
+	#	var x = func doZoomOut(): playerBody.get_node("Camera2D").zoom_to(2)
+	#	get_tree().create_timer(1.5).timeout.connect(x)
 		
 	playerBody.theoEntered = true
 	playerBody.holdingTheo = true
