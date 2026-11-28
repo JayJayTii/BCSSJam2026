@@ -72,6 +72,7 @@ script = ExtResource("3_hqtel")
 
 [node name="Sprite2D" type="Sprite2D" parent="PlayerCharacterBody2D/Camera2D" unique_id=1063531615]
 visible = false
+z_index = 100
 scale = Vector2(1181.2104, 748.0626)
 texture = ExtResource("3_sweqy")
 

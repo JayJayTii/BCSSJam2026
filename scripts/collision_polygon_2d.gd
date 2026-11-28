@@ -27,5 +27,5 @@ func _ready() -> void:
 
 func _draw() -> void:
 	var canvasItem : CanvasItem = self
-	canvasItem.draw_colored_polygon(polygon, Color.BLACK)
+	canvasItem.draw_colored_polygon(polygon, Color(0.24, 0.156, 0.105, 1.0))
 	pass

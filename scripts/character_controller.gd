@@ -6,7 +6,7 @@ const JUMP_FORCE = -500.0
 const AIR_RESISTANCE = 0.01
 const FRICTION = 0.3
 
-const CAMERA_OFFSET_X = 50
+const CAMERA_OFFSET_X = 20
 
 const TETHER_MAX_LENGTH = 125
 const TETHER_STRENGTH = 75
@@ -46,8 +46,8 @@ var noTheoSprite = load("res://assets/madeline_side_no_theo.png")
 var withTheoSprite = load("res://assets/madeline_side_theo.png")
 
 func spawnTheo():
-	Theo.position = (position + Vector2(1300,-400))
-	Theo.dash(Vector2(-1,-2), 0.01, 1200, 1)
+	Theo.global_position = Vector2(1700,-500)
+	Theo.dash(Vector2(-2,1), 0.01, 1200, 1)
 	Theo.selfSprite.visible = true
 	Theo.pickupDetector.get_child(0).set_deferred("disabled", false)
 
