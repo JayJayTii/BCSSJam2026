@@ -22,6 +22,7 @@ var onFloor:bool
 
 var dashing:bool
 
+
 var throwRecoilDist:float = 75
 var throwRecoilSpeed:float = 500
 var throwRecoilVelocityMod:float = 0.5
