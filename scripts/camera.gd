@@ -1,4 +1,4 @@
-extends Camera2D
+extends ShakeableCamera
 
 func _ready():
 	$"Sprite2D".visible = true
