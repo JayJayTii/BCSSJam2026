@@ -8,9 +8,9 @@ const FRICTION = 0.3
 
 const CAMERA_OFFSET_X = 50
 
-const TETHER_MAX_LENGTH = 200
-const TETHER_STRENGTH = 50
-const REEL_STRENGTH = 200
+const TETHER_MAX_LENGTH = 150
+const TETHER_STRENGTH = 25
+const REEL_STRENGTH = 25
 var reeling:bool = false
 
 const GRAVITY_STRENGTH:Vector2 = Vector2(0,20)
@@ -24,7 +24,8 @@ var onFloor:bool
 
 var dashing:bool
 
-var throwRecoilDist:float = 50
+
+var throwRecoilDist:float = 75
 var throwRecoilSpeed:float = 500
 var throwRecoilVelocityMod:float = 0.7
 
@@ -60,6 +61,32 @@ func dash(direction: Vector2, distance: float, speed: float, carryThrough:float)
 	dashing = false
 	velocity = velocity * carryThrough
 
+
+func doTetherImpulse (impulse:Vector2):
+	#If same, both pulled
+	if zeroG == Theo.zeroG:
+		forces += impulse
+		Theo.add_impulse(-impulse)
+	
+	#If different, the floater gets pulled
+	elif Theo.zeroG:
+		Theo.add_impulse(-impulse)
+	else:
+		forces += impulse
+
+func doTetherDash (direction: Vector2, distance: float, speed: float, carryThrough:float):
+	#If same, both pulled
+	if zeroG == Theo.zeroG:
+		dash(direction, distance, speed, carryThrough)
+		Theo.dash(-direction, distance, speed, carryThrough)
+	
+	#If different, the floater gets pulled
+	elif Theo.zeroG:
+		Theo.dash(-direction, distance, speed, carryThrough)
+	else:
+		dash(direction, distance, speed, carryThrough)
+
+
 func _ready() -> void:
 	floor_max_angle = 45
 	if theoEntered:
@@ -82,6 +109,24 @@ func _process(delta: float) -> void:
 		tether.points = []
 		
 func _physics_process(delta: float) -> void:
+	#Resets because active forces should be applied each tick
+	forces = Vector2(0,0)
+	
+	# handle tether
+	var tetherLength = (Theo.position - position).length()
+	
+	if not holdingTheo and tetherLength > TETHER_MAX_LENGTH:
+		var impulse = TETHER_STRENGTH * (Theo.position - position).normalized()
+		doTetherImpulse(impulse)
+	
+	if reeling:
+		var impulse = REEL_STRENGTH * (Theo.position - position).normalized()
+		
+		doTetherImpulse(impulse)
+	
+	
+	
+	
 	#Get joystick direction
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")	
 	
@@ -115,22 +160,14 @@ func _physics_process(delta: float) -> void:
 			forces.x -= FRICTION * velocity.x
 			forces.x += SPEED * direction.x
 			
+			if onFloor:
+				forces.x -= FRICTION * velocity.x
+				forces.x += SPEED * direction.x
+			
 			if Input.is_action_just_pressed("jump"):
 				forces.y += JUMP_FORCE
 		
 		forces -= AIR_RESISTANCE * velocity
-		
-	# handle tether
-	var tetherLength = (Theo.position - position).length()
-	if not holdingTheo and theoEntered and tetherLength > TETHER_MAX_LENGTH:
-		var impulse = TETHER_STRENGTH * (Theo.position - position).normalized()
-		forces += impulse
-		Theo.add_impulse(-impulse)
-	
-	if reeling:
-		var impulse = REEL_STRENGTH * (Theo.position - position).normalized()
-		forces += impulse
-		Theo.add_impulse(-impulse)
 		
 	#Regardless of gravity, but in zero g adding directly to velocity is also fine
 	#Apply f = ma
