@@ -17,9 +17,9 @@ var independentTheo:bool = true
 
 @onready var playerBody:CharacterBody2D = $"../../PlayerCharacterBody2D"
 
-var throwDist:float = 75
+var throwDist:float = 60
 var throwSpeed:float = 500
-var throwVelocityMod:float = 0.5
+var throwVelocityMod:float = 0.3
 
 ##[param direction] gets normalised. [param carryThrough] is the percentage of velocity from the dash that will be maintained
 func dash(direction: Vector2, distance: float, speed: float, carryThrough:float):

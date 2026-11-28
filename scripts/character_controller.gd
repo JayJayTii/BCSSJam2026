@@ -25,15 +25,15 @@ var onFloor:bool
 var dashing:bool
 
 
-var throwRecoilDist:float = 75
+var throwRecoilDist:float = 60
 var throwRecoilSpeed:float = 500
-var throwRecoilVelocityMod:float = 0.5
+var throwRecoilVelocityMod:float = 0.3
 var throwStartDist:float = 5
 
 
 var reelDist:float = 75
 var reelSpeed:float = 500
-var reelVelocityMod:float = 0.5
+var reelVelocityMod:float = 0.3
 
 
 var theoEntered:bool = false
