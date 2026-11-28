@@ -8,9 +8,9 @@ const FRICTION = 0.3
 
 const CAMERA_OFFSET_X = 50
 
-const TETHER_MAX_LENGTH = 150
-const TETHER_STRENGTH = 25
-const REEL_STRENGTH = 25
+const TETHER_MAX_LENGTH = 125
+const TETHER_STRENGTH = 75
+const REEL_STRENGTH = 15
 var reeling:bool = false
 
 const GRAVITY_STRENGTH:Vector2 = Vector2(0,20)
@@ -27,14 +27,20 @@ var dashing:bool
 
 var throwRecoilDist:float = 75
 var throwRecoilSpeed:float = 500
-var throwRecoilVelocityMod:float = 0.7
+var throwRecoilVelocityMod:float = 0.5
+var throwStartDist:float = 5
+
+
+var reelDist:float = 75
+var reelSpeed:float = 500
+var reelVelocityMod:float = 0.5
+
 
 var theoEntered:bool = false
 var holdingTheo:bool = true
 @onready var Theo:Node2D = $"../Theo/TheoCharacterBody2D"
 @onready var selfSprite:Sprite2D = $"Sprite2D"
 @onready var tether:Line2D = $"../Tether"
-var throwStartDist:float = 5
 
 var noTheoSprite = load("res://assets/madeline_side_no_theo.png")
 var withTheoSprite = load("res://assets/madeline_side_theo.png")
@@ -88,7 +94,6 @@ func doTetherDash (direction: Vector2, distance: float, speed: float, carryThrou
 
 
 func _ready() -> void:
-	floor_max_angle = 45
 	if theoEntered:
 		selfSprite.texture = withTheoSprite
 	else:
@@ -145,7 +150,10 @@ func _physics_process(delta: float) -> void:
 			Theo.throw()
 			holdingTheo = false
 			selfSprite.texture = noTheoSprite
+		
 		else:
+			var toTheo:Vector2 = position.direction_to(Theo.position)
+			doTetherDash(toTheo, reelDist, reelSpeed, reelVelocityMod)
 			reeling = true
 	
 	#Resets because active forces should be applied each tick
