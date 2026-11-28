@@ -9,7 +9,7 @@ const FRICTION = 0.3
 const GRAVITY_STRENGTH:Vector2 = Vector2(0,20)
 var zeroG:bool = false
 var dashing:bool
-var independentTheo:bool = false
+var independentTheo:bool = true
 
 @onready var selfSprite:Sprite2D = $Sprite2D
 @onready var selfCollider:CollisionShape2D = $CollisionShape2D
@@ -17,9 +17,9 @@ var independentTheo:bool = false
 
 @onready var playerBody:CharacterBody2D = $"../../PlayerCharacterBody2D"
 
-var throwDist:float = 75
-var throwSpeed:float = 300
-var throwVelocityMod:float = 0.3
+var throwDist:float = 100
+var throwSpeed:float = 1000
+var throwVelocityMod:float = 0.7
 
 ##[param direction] gets normalised. [param carryThrough] is the percentage of velocity from the dash that will be maintained
 func dash(direction: Vector2, distance: float, speed: float, carryThrough:float):
@@ -49,8 +49,6 @@ func pickUp():
 	playerBody.reeling = false
 	playerBody.selfSprite.texture = playerBody.withTheoSprite
 	
-	playerBody.velocity = playerBody.velocity + velocity
-	
 func throw():
 	independentTheo = true
 	selfSprite.visible = true
@@ -63,17 +61,11 @@ func throw():
 	
 
 func _on_pick_up_body_entered(body: Node2D) -> void:
-	if body == playerBody and playerBody.reeling:
+	if body == playerBody:
 		pickUp()
 
 func add_impulse(impulse: Vector2) -> void:
 	forces += impulse
-
-
-func _ready() -> void:
-	pickUp()
-
-
 
 func _physics_process(delta: float) -> void:
 	
