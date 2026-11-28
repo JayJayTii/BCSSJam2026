@@ -9,6 +9,11 @@ const FRICTION = 0.3
 const TETHER_MAX_LENGTH = 150
 const TETHER_STRENGTH = 25
 const REEL_STRENGTH = 25
+const CAMERA_OFFSET_X = 50
+
+const TETHER_MAX_LENGTH = 200
+const TETHER_STRENGTH = 50
+const REEL_STRENGTH = 200
 var reeling:bool = false
 
 const GRAVITY_STRENGTH:Vector2 = Vector2(0,20)
@@ -32,6 +37,7 @@ var reelDist:float = 75
 var reelSpeed:float = 500
 var reelVelocityMod:float = 0.5
 
+var theoEntered:bool = false
 var holdingTheo:bool = true
 @onready var Theo:Node2D = $"../Theo/TheoCharacterBody2D"
 @onready var selfSprite:Sprite2D = $"Sprite2D"
@@ -41,6 +47,12 @@ var tweenNeeded:bool = false
 
 var noTheoSprite = load("res://assets/madeline_side_no_theo.png")
 var withTheoSprite = load("res://assets/madeline_side_theo.png")
+
+func spawnTheo():
+	Theo.position = (position + Vector2(1300,-400))
+	Theo.dash(Vector2(-1,-2), 0.01, 1200, 1)
+	Theo.selfSprite.visible = true
+	Theo.pickupDetector.get_child(0).set_deferred("disabled", false)
 
 ##[param direction] gets normalised. [param carryThrough] is the percentage of velocity from the dash that will be maintained
 func dash(direction: Vector2, distance: float, speed: float, carryThrough:float):
@@ -84,11 +96,23 @@ func doTetherDash (direction: Vector2, distance: float, speed: float, carryThrou
 		dash(direction, distance, speed, carryThrough)
 
 
+func _ready() -> void:
+	floor_max_angle = 45
+	if theoEntered:
+		selfSprite.texture = withTheoSprite
+	else:
+		selfSprite.texture = noTheoSprite
 
-func _process(_delta: float) -> void:
-	selfSprite.flip_h = velocity.x < 0
+var facingLeft:bool = false
+func _process(delta: float) -> void:
+	if absf(velocity.x) > 0.001:
+		facingLeft = velocity.x < 0
 	
-	if not holdingTheo:
+	selfSprite.flip_h = facingLeft
+	var curOffset = get_node("Camera2D").offset
+	get_node("Camera2D").offset = curOffset.lerp(Vector2(CAMERA_OFFSET_X * (-1 if facingLeft else 1), curOffset.y), 5 * delta)
+	
+	if not holdingTheo and theoEntered:
 		tether.points = [Theo.position, position]
 	else:
 		tether.points = []

@@ -10,3 +10,60 @@ position = Vector2(-517, -2)
 
 [node name="World1" parent="." unique_id=1823944839 instance=ExtResource("2_e2o6t")]
 position = Vector2(-479, 12)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1188218720]
+scroll_ignore_camera_zoom = true
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground" unique_id=1489543843]
+z_index = -100
+position = Vector2(1890, 702)
+rotation = 1.5707964
+scale = Vector2(4.921032, 413761.72)
+texture = SubResource("GradientTexture1D_fc0e3")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=263333940]
+motion_scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=88219893]
+texture_repeat = 2
+position = Vector2(164.99998, -8)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("3_feb5d")
+region_enabled = true
+region_rect = Rect2(0, 0, 10000, 5000)
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground" unique_id=765817555]
+position = Vector2(-640, -312)
+motion_scale = Vector2(0.23, 0.23)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2" unique_id=440154689]
+texture_repeat = 2
+position = Vector2(164.99998, -8)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("3_feb5d")
+region_enabled = true
+region_rect = Rect2(0, 0, 10000, 5000)
+
+[node name="ParallaxLayer3" type="ParallaxLayer" parent="ParallaxBackground" unique_id=74908685]
+position = Vector2(1824, 522)
+motion_scale = Vector2(0.15, 0.15)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer3" unique_id=362346980]
+texture_repeat = 2
+position = Vector2(164.99998, -8)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("3_feb5d")
+region_enabled = true
+region_rect = Rect2(0, 0, 10000, 5000)
+
+[node name="ParallaxLayer4" type="ParallaxLayer" parent="ParallaxBackground" unique_id=977392433]
+position = Vector2(-560, 764)
+motion_scale = Vector2(0.02, 0.02)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer4" unique_id=473898704]
+texture_repeat = 2
+position = Vector2(164.99998, -8)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("3_feb5d")
+region_enabled = true
+region_rect = Rect2(0, 0, 10000, 5000)
