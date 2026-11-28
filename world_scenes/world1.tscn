@@ -5,6 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://jdva4uoq7udu" path="res://prefabs/camera_zoom_trigger.tscn" id="3_s113l"]
 [ext_resource type="Script" uid="uid://4q25x7q81dv3" path="res://scripts/theo_spawner.gd" id="4_f2w6l"]
 [ext_resource type="PackedScene" uid="uid://ngy5s0gpsn58" path="res://prefabs/0gZone.tscn" id="4_q8a3y"]
+[ext_resource type="Texture2D" uid="uid://gatohkvh6xmg" path="res://assets/temp_controls1.png" id="6_ay8s2"]
+[ext_resource type="Texture2D" uid="uid://degs15osuixk" path="res://assets/temp_controls2.png" id="7_vkjbm"]
+[ext_resource type="Texture2D" uid="uid://5s0y877bqh2e" path="res://assets/temp_controls3.png" id="8_48bql"]
+[ext_resource type="Texture2D" uid="uid://bpnntn3ao8tal" path="res://assets/temp_controls4.png" id="9_7iwr0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8oc6l"]
 size = Vector2(35, 121)
@@ -29,6 +33,19 @@ metadata/flipNormals = true
 position = Vector2(-1, -17.000006)
 scale = Vector2(11.516526, 3.9821506)
 metadata/zoom = 3.0
+metadata/oneTime = true
+
+[node name="CameraZoomTrigger3" parent="." unique_id=1659012661 instance=ExtResource("3_s113l")]
+position = Vector2(778, -99)
+scale = Vector2(4.535816, 4.7267327)
+metadata/zoom = 3.0
+metadata/oneTime = true
+
+[node name="CameraZoomTrigger6" parent="." unique_id=261129600 instance=ExtResource("3_s113l")]
+position = Vector2(950.00006, -163)
+scale = Vector2(4.535816, 4.7267327)
+metadata/zoom = 1.5
+metadata/oneTime = true
 
 [node name="CameraZoomTrigger2" parent="." unique_id=216336276 instance=ExtResource("3_s113l")]
 position = Vector2(279, -53)
@@ -46,10 +63,10 @@ position = Vector2(-5, -35)
 shape = SubResource("RectangleShape2D_8oc6l")
 
 [node name="CameraZoomTrigger3" parent="TheoSpawner" unique_id=156356371 instance=ExtResource("3_s113l")]
-position = Vector2(310, -6)
-scale = Vector2(10.498093, 2.5134525)
+position = Vector2(461, -5)
+scale = Vector2(24.894825, 2.5134525)
 metadata/zoom = 5.0
-metadata/oneTime = true
+metadata/oneTime = false
 
 [node name="TheoSpawnPoint" type="Node2D" parent="TheoSpawner" unique_id=268227534]
 position = Vector2(70, -4)
@@ -60,7 +77,7 @@ scale = Vector2(2.7248309, 6.7934537)
 metadata/zoom = 1.5
 
 [node name="CameraZoomTrigger5" parent="." unique_id=328472592 instance=ExtResource("3_s113l")]
-position = Vector2(2001, -260.00003)
+position = Vector2(2291, -257)
 scale = Vector2(2.7248309, 6.7934537)
 metadata/zoom = 2.0
 
@@ -70,6 +87,34 @@ position = Vector2(2093, -501)
 [node name="CollisionShape2D" parent="0gZone" index="0" unique_id=1440609244]
 position = Vector2(63, 23)
 shape = SubResource("RectangleShape2D_8oc6l")
+
+[node name="TempControls1" type="Sprite2D" parent="." unique_id=777417006]
+z_index = -5
+position = Vector2(33, -4.0000005)
+rotation = 0.12840214
+scale = Vector2(0.0803937, 0.0803937)
+texture = ExtResource("6_ay8s2")
+
+[node name="TempControls2" type="Sprite2D" parent="." unique_id=698006436]
+z_index = -5
+position = Vector2(818.99994, -77.99999)
+rotation = -0.16095468
+scale = Vector2(0.0803937, 0.0803937)
+texture = ExtResource("7_vkjbm")
+
+[node name="TempControls3" type="Sprite2D" parent="." unique_id=447328668]
+z_index = -5
+position = Vector2(2052, -201)
+rotation = 0.10703951
+scale = Vector2(0.0803937, 0.0803937)
+texture = ExtResource("8_48bql")
+
+[node name="TempControls4" type="Sprite2D" parent="." unique_id=981212879]
+z_index = -5
+position = Vector2(2100, -199.99998)
+rotation = -0.072530285
+scale = Vector2(0.0803937, 0.0803937)
+texture = ExtResource("9_7iwr0")
 
 [connection signal="body_entered" from="TheoSpawner" to="TheoSpawner" method="_on_body_entered"]
 
