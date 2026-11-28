@@ -43,7 +43,8 @@ func pickUp():
 	selfSprite.visible = false
 	selfCollider.set_deferred("disabled", true)
 	pickupDetector.get_child(0).set_deferred("disabled", true)
-	
+
+	playerBody.theoEntered = true
 	playerBody.holdingTheo = true
 	playerBody.reeling = false
 	playerBody.selfSprite.texture = playerBody.withTheoSprite

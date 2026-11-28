@@ -64,12 +64,13 @@ scale = Vector2(0.06, 0.06)
 texture = SubResource("CompressedTexture2D_i3pqv")
 
 [node name="Camera2D" type="Camera2D" parent="PlayerCharacterBody2D" unique_id=402195757]
+offset = Vector2(30, -30)
 zoom = Vector2(2.07, 2.07)
 position_smoothing_enabled = true
 script = ExtResource("3_hqtel")
 
 [node name="Sprite2D" type="Sprite2D" parent="PlayerCharacterBody2D/Camera2D" unique_id=1063531615]
-scale = Vector2(600, 340)
+scale = Vector2(1181.2104, 748.0626)
 texture = ExtResource("3_sweqy")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="PlayerCharacterBody2D/Camera2D" unique_id=854637513]

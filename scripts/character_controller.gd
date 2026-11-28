@@ -6,6 +6,8 @@ const JUMP_FORCE = -500.0
 const AIR_RESISTANCE = 0.01
 const FRICTION = 0.3
 
+const CAMERA_OFFSET_X = 50
+
 const TETHER_MAX_LENGTH = 200
 const TETHER_STRENGTH = 50
 const REEL_STRENGTH = 200
@@ -26,6 +28,7 @@ var throwRecoilDist:float = 50
 var throwRecoilSpeed:float = 500
 var throwRecoilVelocityMod:float = 0.7
 
+var theoEntered:bool = false
 var holdingTheo:bool = true
 @onready var Theo:Node2D = $"../Theo/TheoCharacterBody2D"
 @onready var selfSprite:Sprite2D = $"Sprite2D"
@@ -34,6 +37,12 @@ var throwStartDist:float = 5
 
 var noTheoSprite = load("res://assets/madeline_side_no_theo.png")
 var withTheoSprite = load("res://assets/madeline_side_theo.png")
+
+func spawnTheo():
+	Theo.position = (position + Vector2(1300,-400))
+	Theo.dash(Vector2(-1,-2), 0.01, 1200, 1)
+	Theo.selfSprite.visible = true
+	Theo.pickupDetector.get_child(0).set_deferred("disabled", false)
 
 ##[param direction] gets normalised. [param carryThrough] is the percentage of velocity from the dash that will be maintained
 func dash(direction: Vector2, distance: float, speed: float, carryThrough:float):
@@ -53,11 +62,21 @@ func dash(direction: Vector2, distance: float, speed: float, carryThrough:float)
 
 func _ready() -> void:
 	floor_max_angle = 45
+	if theoEntered:
+		selfSprite.texture = withTheoSprite
+	else:
+		selfSprite.texture = noTheoSprite
 
-func _process(_delta: float) -> void:
-	selfSprite.flip_h = velocity.x < 0
+var facingLeft:bool = false
+func _process(delta: float) -> void:
+	if absf(velocity.x) > 0.001:
+		facingLeft = velocity.x < 0
 	
-	if not holdingTheo:
+	selfSprite.flip_h = facingLeft
+	var curOffset = get_node("Camera2D").offset
+	get_node("Camera2D").offset = curOffset.lerp(Vector2(CAMERA_OFFSET_X * (-1 if facingLeft else 1), curOffset.y), 5 * delta)
+	
+	if not holdingTheo and theoEntered:
 		tether.points = [Theo.position, position]
 	else:
 		tether.points = []
@@ -74,7 +93,7 @@ func _physics_process(delta: float) -> void:
 		coyoteTracker += delta
 		onFloor = (coyoteTracker < coyoteMax)
 	
-	if Input.is_action_just_pressed("throw"):
+	if Input.is_action_just_pressed("throw") and theoEntered:
 		if holdingTheo:
 			dash(-get_local_mouse_position(), throwRecoilDist, throwRecoilSpeed, throwRecoilVelocityMod)
 			Theo.position = (position + get_local_mouse_position().normalized() * throwStartDist)
@@ -103,7 +122,7 @@ func _physics_process(delta: float) -> void:
 		
 	# handle tether
 	var tetherLength = (Theo.position - position).length()
-	if not holdingTheo and tetherLength > TETHER_MAX_LENGTH:
+	if not holdingTheo and theoEntered and tetherLength > TETHER_MAX_LENGTH:
 		var impulse = TETHER_STRENGTH * (Theo.position - position).normalized()
 		forces += impulse
 		Theo.add_impulse(-impulse)
