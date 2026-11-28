@@ -15,6 +15,7 @@ gradient = SubResource("Gradient_rf4cw")
 
 [node name="Player" parent="." unique_id=210275311 instance=ExtResource("1_80nbo")]
 position = Vector2(-485, -3)
+metadata/start_with_theo = false
 
 [node name="World1" parent="." unique_id=1823944839 instance=ExtResource("2_e2o6t")]
 position = Vector2(-479, 12)

@@ -50,6 +50,7 @@ _data = {
 }
 
 [node name="Player" type="Node2D" unique_id=1563478982]
+metadata/start_with_theo = true
 
 [node name="PlayerCharacterBody2D" type="CharacterBody2D" parent="." unique_id=757085362]
 collision_layer = 2
@@ -70,6 +71,7 @@ position_smoothing_enabled = true
 script = ExtResource("3_hqtel")
 
 [node name="Sprite2D" type="Sprite2D" parent="PlayerCharacterBody2D/Camera2D" unique_id=1063531615]
+visible = false
 scale = Vector2(1181.2104, 748.0626)
 texture = ExtResource("3_sweqy")
 
