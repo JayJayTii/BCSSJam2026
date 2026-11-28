@@ -1,73 +1,88 @@
 [gd_scene format=3 uid="uid://qnkhl4giidm2"]
 
 [ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://scripts/collision_polygon_2d.gd" id="1_rf4cw"]
+[ext_resource type="Texture2D" uid="uid://cgpu8jgvjp86n" path="res://assets/stars.png" id="2_7dtx0"]
 [ext_resource type="PackedScene" uid="uid://jdva4uoq7udu" path="res://prefabs/camera_zoom_trigger.tscn" id="3_s113l"]
-[ext_resource type="Script" uid="uid://4q25x7q81dv3" path="res://scripts/theo_spawner.gd" id="4_f2w6l"]
-[ext_resource type="PackedScene" uid="uid://ngy5s0gpsn58" path="res://prefabs/0gZone.tscn" id="4_q8a3y"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8oc6l"]
-size = Vector2(35, 121)
+[sub_resource type="Gradient" id="Gradient_rf4cw"]
+offsets = PackedFloat32Array(0.021634616, 0.29567307, 0.6754808, 1)
+colors = PackedColorArray(0.038508646, 0.04715494, 0.16751733, 1, 0.003921569, 0.16078432, 0.34117648, 1, 0.47264898, 0.12663916, 0.5636905, 1, 0.5273392, 0.27584308, 0.6771385, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_q8a3y"]
-size = Vector2(194, 194)
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rf4cw"]
+gradient = SubResource("Gradient_rf4cw")
 
 [node name="World1" type="Node2D" unique_id=967180841]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=280986317]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1653601204]
-position = Vector2(301, 633)
-polygon = PackedVector2Array(-548.57324, -627.417, -82.57321, -627.417, 252.42679, -699.417, 548.42676, -699.417, 548.42676, -757.417, 795, -759, 796, -701, 1045, -703, 1044, -824, 4480.427, -822.417, 3701.4268, 756.583, -654.57324, 710.583, -2194.5732, 884.583, -2210.5732, -2430.417, -674.57324, -2069.417, -674.57324, -787.417, -642.57324, -707.417)
+position = Vector2(314.5732, 635.417)
+polygon = PackedVector2Array(-548.57324, -627.417, -82.57321, -627.417, 477.4268, -699.417, 917.42676, -699.417, 917.42676, -787.417, 3765.4268, -979.417, 3701.4268, 756.583, -654.57324, 710.583, -2194.5732, 884.583, -2210.5732, -2430.417, -674.57324, -2069.417, -674.57324, -787.417, -642.57324, -707.417)
 script = ExtResource("1_rf4cw")
 
-[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1179285425]
-position = Vector2(1807, 510)
-polygon = PackedVector2Array(-514, -700, -667, -688, -633, -628, -549, -617)
-script = ExtResource("1_rf4cw")
-metadata/flipNormals = true
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=812321461]
+scroll_ignore_camera_zoom = true
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground" unique_id=2080784903]
+z_index = -100
+position = Vector2(1890, 702)
+rotation = 1.5707964
+scale = Vector2(4.921032, 413761.72)
+texture = SubResource("GradientTexture1D_rf4cw")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=264929338]
+motion_scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=1936793537]
+texture_repeat = 2
+position = Vector2(164.99998, -8)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("2_7dtx0")
+region_enabled = true
+region_rect = Rect2(0, 0, 10000, 5000)
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1275661091]
+position = Vector2(-640, -312)
+motion_scale = Vector2(0.23, 0.23)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2" unique_id=1466749787]
+texture_repeat = 2
+position = Vector2(164.99998, -8)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("2_7dtx0")
+region_enabled = true
+region_rect = Rect2(0, 0, 10000, 5000)
+
+[node name="ParallaxLayer3" type="ParallaxLayer" parent="ParallaxBackground" unique_id=501095726]
+position = Vector2(1824, 522)
+motion_scale = Vector2(0.15, 0.15)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer3" unique_id=1328365125]
+texture_repeat = 2
+position = Vector2(164.99998, -8)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("2_7dtx0")
+region_enabled = true
+region_rect = Rect2(0, 0, 10000, 5000)
+
+[node name="ParallaxLayer4" type="ParallaxLayer" parent="ParallaxBackground" unique_id=2099792615]
+position = Vector2(-560, 764)
+motion_scale = Vector2(0.02, 0.02)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer4" unique_id=1574241899]
+texture_repeat = 2
+position = Vector2(164.99998, -8)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("2_7dtx0")
+region_enabled = true
+region_rect = Rect2(0, 0, 10000, 5000)
 
 [node name="CameraZoomTrigger" parent="." unique_id=928118441 instance=ExtResource("3_s113l")]
-position = Vector2(-1, -17.000006)
-scale = Vector2(11.516526, 3.9821506)
-metadata/zoom = 3.0
+position = Vector2(389, -61)
+scale = Vector2(2.7248309, 6.7934537)
+metadata/zoom = 0.9
 
 [node name="CameraZoomTrigger2" parent="." unique_id=216336276 instance=ExtResource("3_s113l")]
-position = Vector2(279, -53)
+position = Vector2(172, -59)
 scale = Vector2(2.7248309, 6.7934537)
-metadata/zoom = 1.5
-
-[node name="TheoSpawner" type="Area2D" parent="." unique_id=522089921]
-position = Vector2(1528, -213)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("4_f2w6l")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TheoSpawner" unique_id=1214357373]
-position = Vector2(-5, -35)
-shape = SubResource("RectangleShape2D_8oc6l")
-
-[node name="CameraZoomTrigger3" parent="TheoSpawner" unique_id=156356371 instance=ExtResource("3_s113l")]
-position = Vector2(580, -6)
-scale = Vector2(10.498093, 2.5134525)
 metadata/zoom = 5.0
-
-[node name="CameraZoomTrigger4" parent="." unique_id=2128899497 instance=ExtResource("3_s113l")]
-position = Vector2(1949, -261)
-scale = Vector2(2.7248309, 6.7934537)
-metadata/zoom = 1.5
-
-[node name="CameraZoomTrigger5" parent="." unique_id=328472592 instance=ExtResource("3_s113l")]
-position = Vector2(2271, -260.00003)
-scale = Vector2(2.7248309, 6.7934537)
-metadata/zoom = 2.0
-
-[node name="0gZone" parent="." unique_id=1810697687 instance=ExtResource("4_q8a3y")]
-position = Vector2(2093, -501)
-
-[node name="CollisionShape2D" parent="0gZone" index="0" unique_id=1440609244]
-position = Vector2(63, 23)
-shape = SubResource("RectangleShape2D_q8a3y")
-
-[connection signal="body_entered" from="TheoSpawner" to="TheoSpawner" method="_on_body_entered"]
-
-[editable path="0gZone"]

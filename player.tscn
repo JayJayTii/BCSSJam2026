@@ -3,51 +3,13 @@
 [ext_resource type="Script" uid="uid://bkhk3wc6v0uv5" path="res://scripts/character_controller.gd" id="1_i3pqv"]
 [ext_resource type="Script" uid="uid://dei52a3i8wvk6" path="res://scripts/camera.gd" id="3_hqtel"]
 [ext_resource type="PackedScene" uid="uid://5rsjtelrlwxf" path="res://theo.tscn" id="3_i3pqv"]
-[ext_resource type="Texture2D" uid="uid://dlywk7qjgjlen" path="res://assets/square.png" id="3_sweqy"]
-[ext_resource type="Texture2D" uid="uid://ba15f7ffue7l4" path="res://assets/tether.png" id="4_hqtel"]
+[ext_resource type="Texture2D" uid="uid://dmrro7vhva7po" path="res://assets/tether.png" id="4_hqtel"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e2o6t"]
 radius = 6.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_i3pqv"]
 load_path = "res://.godot/imported/madeline_side_theo.png-8bb12d6bc3e864fad945eb980dd9a2b2.ctex"
-
-[sub_resource type="Animation" id="Animation_sweqy"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:modulate:a")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [1.0]
-}
-
-[sub_resource type="Animation" id="Animation_2hs0m"]
-resource_name = "fade_in"
-length = 1.1333333
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:modulate:a")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0.40000004, 1.0666667),
-"transitions": PackedFloat32Array(0.17677663, 1),
-"update": 0,
-"values": [1.0, 0.0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_1jxqw"]
-_data = {
-&"RESET": SubResource("Animation_sweqy"),
-&"fade_in": SubResource("Animation_2hs0m")
-}
 
 [node name="Player" type="Node2D" unique_id=1563478982]
 
@@ -64,25 +26,15 @@ scale = Vector2(0.06, 0.06)
 texture = SubResource("CompressedTexture2D_i3pqv")
 
 [node name="Camera2D" type="Camera2D" parent="PlayerCharacterBody2D" unique_id=402195757]
-offset = Vector2(30, -30)
 zoom = Vector2(2.07, 2.07)
 position_smoothing_enabled = true
 script = ExtResource("3_hqtel")
-
-[node name="Sprite2D" type="Sprite2D" parent="PlayerCharacterBody2D/Camera2D" unique_id=1063531615]
-scale = Vector2(1181.2104, 748.0626)
-texture = ExtResource("3_sweqy")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="PlayerCharacterBody2D/Camera2D" unique_id=854637513]
-libraries/ = SubResource("AnimationLibrary_1jxqw")
-autoplay = &"fade_in"
 
 [node name="Theo" parent="." unique_id=48088880 instance=ExtResource("3_i3pqv")]
 
 [node name="Tether" type="Line2D" parent="." unique_id=110947329]
 z_index = -1
 texture_repeat = 2
-width = 4.0
+width = 3.0
 texture = ExtResource("4_hqtel")
 texture_mode = 1
-antialiased = true
