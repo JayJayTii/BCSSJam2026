@@ -45,7 +45,9 @@ func pickUp():
 	pickupDetector.get_child(0).set_deferred("disabled", true)
 
 	if not playerBody.theoEntered:
-		playerBody.get_node("Camera2D").zoom_to(2)
+		var x = func doZoomOut(): playerBody.get_node("Camera2D").zoom_to(2)
+		get_tree().create_timer(1.5).timeout.connect(x)
+		
 	playerBody.theoEntered = true
 	playerBody.holdingTheo = true
 	playerBody.reeling = false
@@ -65,6 +67,9 @@ func throw():
 	
 
 func _on_pick_up_body_entered(body: Node2D) -> void:
+	if not playerBody.theoEntered and body.name != "TheoCharacterBody2D" and body.name != "PlayerCharacterBody2D":
+		playerBody.get_node("Camera2D").shake(2,30)
+		
 	if body == playerBody:
 		pickUp()
 

@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dejma3kordobs"]
 
+[ext_resource type="Script" uid="uid://duskeml10ishh" path="res://scripts/opening.gd" id="1_t1vvf"]
 [ext_resource type="Texture2D" uid="uid://dw50akirqnd3l" path="res://assets/temp_opening.png" id="1_wxlvm"]
 [ext_resource type="Script" uid="uid://bcwdk22cf8ik2" path="res://world_scenes/opening_animation.gd" id="2_ekojh"]
+[ext_resource type="Script" uid="uid://de3vmq3r8fchp" path="res://scripts/shakeable_camera.gd" id="2_x516v"]
 [ext_resource type="Texture2D" uid="uid://dlywk7qjgjlen" path="res://assets/square.png" id="3_00g61"]
 
 [sub_resource type="Animation" id="Animation_wxlvm"]
@@ -91,6 +93,7 @@ _data = {
 }
 
 [node name="Opening" type="Node2D" unique_id=672768761]
+script = ExtResource("1_t1vvf")
 
 [node name="TempOpening" type="Sprite2D" parent="." unique_id=1848916655]
 position = Vector2(25, -8)
@@ -99,6 +102,7 @@ texture = ExtResource("1_wxlvm")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=235005604]
 position = Vector2(-287, -6)
 zoom = Vector2(3.485, 3.485)
+script = ExtResource("2_x516v")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=155815101]
 libraries/ = SubResource("AnimationLibrary_00g61")

@@ -1,5 +1,6 @@
 extends CollisionPolygon2D
 
+
 func _ready() -> void:
 	# create paper outline thing from a Polygon2D
 	var count = polygon.size()
