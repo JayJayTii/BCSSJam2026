@@ -8,6 +8,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8oc6l"]
 size = Vector2(35, 121)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q8a3y"]
+size = Vector2(194, 194)
+
 [node name="World1" type="Node2D" unique_id=967180841]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=280986317]

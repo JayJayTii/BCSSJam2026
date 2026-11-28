@@ -3,7 +3,7 @@ extends CharacterBody2D
 const SPEED = 50.0
 const JUMP_FORCE = -500.0
 
-const AIR_RESISTANCE = 0.05
+const AIR_RESISTANCE = 0.01
 const FRICTION = 0.3
 
 const CAMERA_OFFSET_X = 50
@@ -24,23 +24,17 @@ var onFloor:bool
 
 var dashing:bool
 
+
 var throwRecoilDist:float = 75
 var throwRecoilSpeed:float = 500
-var throwRecoilVelocityMod:float = 0.5
-var throwStartDist:float = 5
-
-
-var reelDist:float = 75
-var reelSpeed:float = 500
-var reelVelocityMod:float = 0.5
+var throwRecoilVelocityMod:float = 0.7
 
 var theoEntered:bool = false
 var holdingTheo:bool = true
 @onready var Theo:Node2D = $"../Theo/TheoCharacterBody2D"
 @onready var selfSprite:Sprite2D = $"Sprite2D"
 @onready var tether:Line2D = $"../Tether"
-
-var tweenNeeded:bool = false
+var throwStartDist:float = 5
 
 var noTheoSprite = load("res://assets/madeline_side_no_theo.png")
 var withTheoSprite = load("res://assets/madeline_side_theo.png")
@@ -114,17 +108,6 @@ func _process(delta: float) -> void:
 	else:
 		tether.points = []
 		
-	if zeroG:
-		selfSprite.rotation += velocity.x / 10000
-		tweenNeeded = true
-	
-	elif selfSprite.rotation != 0 and tweenNeeded:
-		var tween = get_tree().create_tween()
-		tween.tween_property(selfSprite, "rotation", 0, 0.5)
-		tweenNeeded = false
-
-
-
 func _physics_process(delta: float) -> void:
 	#Resets because active forces should be applied each tick
 	forces = Vector2(0,0)
@@ -146,6 +129,7 @@ func _physics_process(delta: float) -> void:
 	
 	#Get joystick direction
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")	
+	
 	#Be a lil generous with the whole on floor thing
 	if is_on_floor():
 		coyoteTracker = 0
@@ -161,29 +145,20 @@ func _physics_process(delta: float) -> void:
 			Theo.throw()
 			holdingTheo = false
 			selfSprite.texture = noTheoSprite
-		
 		else:
-			var toTheo:Vector2 = position.direction_to(Theo.position)
-			
-			doTetherDash(toTheo, reelDist, reelSpeed, reelVelocityMod)
-			
 			reeling = true
 	
+	#Resets because active forces should be applied each tick
+	forces = Vector2(0,0)
 	
-	#4 physics cases
 	if zeroG:
-		if dashing:
-			pass
-		else:
-			#Regardless of gravity, but in zero g adding directly to velocity is also fine
-			#Apply f = ma
-			velocity += forces * delta * 60
+		pass
+	elif not dashing:
+		forces += GRAVITY_STRENGTH
 		
-	else:
-		if dashing:
-			pass
-		else:
-			forces += GRAVITY_STRENGTH
+		if onFloor:
+			forces.x -= FRICTION * velocity.x
+			forces.x += SPEED * direction.x
 			
 			if onFloor:
 				forces.x -= FRICTION * velocity.x
@@ -193,5 +168,8 @@ func _physics_process(delta: float) -> void:
 				forces.y += JUMP_FORCE
 		
 		forces -= AIR_RESISTANCE * velocity
-	
+		
+	#Regardless of gravity, but in zero g adding directly to velocity is also fine
+	#Apply f = ma
+	velocity += forces * delta * 60
 	move_and_slide()
