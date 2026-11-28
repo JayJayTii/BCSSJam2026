@@ -13,9 +13,11 @@ func _ready() -> void:
 		var e2 = (cur - next).normalized()
 		var n2 = Vector2(-e2.y, e2.x)
 		var vertexNormal = (n1+n2).normalized()
+		if get_meta("flipNormals", false):
+			vertexNormal *= -1
 		var vertexTangent = Vector2(-vertexNormal.y, vertexNormal.x)
 		
-		new_polygon.append(polygon[i]+randf_range(0.5,2)*vertexNormal + randf_range(-1,1)*vertexTangent)
+		new_polygon.append(polygon[i]+randf_range(3,5)*vertexNormal + randf_range(-1,1)*vertexTangent)
 		
 	var polygon2d = Polygon2D.new()
 	polygon2d.polygon = new_polygon
