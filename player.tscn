@@ -6,10 +6,14 @@
 [ext_resource type="PackedScene" uid="uid://5rsjtelrlwxf" path="res://theo.tscn" id="3_i3pqv"]
 [ext_resource type="Texture2D" uid="uid://cd7c3fw8hyty8" path="res://assets/madeline_side_theo.png" id="3_nvl01"]
 [ext_resource type="Texture2D" uid="uid://dlywk7qjgjlen" path="res://assets/square.png" id="3_sweqy"]
+[ext_resource type="Texture2D" uid="uid://bjc6va58ks6gd" path="res://assets/madeline_walk/theo_right_contact.png" id="4_606se"]
 [ext_resource type="Texture2D" uid="uid://ba15f7ffue7l4" path="res://assets/tether.png" id="4_hqtel"]
 [ext_resource type="Texture2D" uid="uid://rd31wk6m8dqd" path="res://assets/madeline_walk/right_contact.png" id="4_n7ghd"]
 [ext_resource type="Texture2D" uid="uid://dels7f6vaoe6r" path="res://assets/madeline_walk/switch_right.png" id="5_nvl01"]
+[ext_resource type="Texture2D" uid="uid://bpo7d3m2t17d6" path="res://assets/madeline_walk/theo_switch_right.png" id="5_u1c27"]
 [ext_resource type="Texture2D" uid="uid://cuxsehytsj65j" path="res://assets/madeline_walk/left_contact.png" id="6_ivps1"]
+[ext_resource type="Texture2D" uid="uid://x1hpgd1nym4e" path="res://assets/madeline_walk/theo_left_contact.png" id="6_op7ga"]
+[ext_resource type="Texture2D" uid="uid://bvhewgw3k6p0i" path="res://assets/madeline_walk/theo_switch_left.png" id="7_q13i1"]
 [ext_resource type="Texture2D" uid="uid://77kumho1jiip" path="res://assets/madeline_walk/switch_left.png" id="7_urp6f"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e2o6t"]
@@ -33,7 +37,19 @@ animations = [{
 "name": &"theo_default",
 "speed": 5.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_606se")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_u1c27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_op7ga")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_q13i1")
+}],
 "loop": 1,
 "name": &"theo_walk",
 "speed": 5.0
@@ -107,7 +123,7 @@ shape = SubResource("CapsuleShape2D_e2o6t")
 position = Vector2(0.99999994, -2.9999998)
 scale = Vector2(0.06, 0.06)
 sprite_frames = SubResource("SpriteFrames_88fn4")
-animation = &"theo_default"
+animation = &"theo_walk"
 
 [node name="Camera2D" type="Camera2D" parent="PlayerCharacterBody2D" unique_id=402195757]
 offset = Vector2(30, -30)
