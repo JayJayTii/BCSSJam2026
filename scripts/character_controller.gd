@@ -54,12 +54,12 @@ func spawnTheo():
 	Theo.pickupDetector.get_child(0).set_deferred("disabled", false)
 
 ##[param direction] gets normalised. [param carryThrough] is the percentage of velocity from the dash that will be maintained
-func dash(direction: Vector2, distance: float, speed: float, carryThrough:float):
+func dash(towards: Vector2, distance: float, speed: float, carryThrough:float):
 	
 	if zeroG:
-		velocity += speed * direction.normalized() 
+		velocity += speed * towards.normalized() 
 	else:
-		velocity = speed * direction.normalized()
+		velocity = speed * towards.normalized()
 	
 	dashing = true
 	

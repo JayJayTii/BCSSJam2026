@@ -5,8 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://c07c5dmbdt8mc" path="res://player.tscn" id="4_03j2d"]
 [ext_resource type="PackedScene" uid="uid://cn344q3vscnqu" path="res://PauseMenu.tscn" id="4_hlyiy"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2yx42"]
-size = Vector2(519.75, 74.5)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_03j2d"]
+size = Vector2(524, 66)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1qnt1"]
+size = Vector2(206.875, 265.25)
 
 [node name="World2" type="Node2D" unique_id=967180841]
 
@@ -15,7 +18,7 @@ position = Vector2(15, 10)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=324947834]
 position = Vector2(156, -92)
-polygon = PackedVector2Array(4, 3, 94, 84, 337, 98, 469, 169, 587, 179, 626, 49, 775, 51, 946, 138, 1073, 146, 1235, 211, 1606, 210, 1605, 53, 1808, 53, 1784, 352, -347, 339, -353, -25, -208, -197, -210, -5)
+polygon = PackedVector2Array(4, 3, 94, 84, 337, 98, 469, 169, 587, 179, 626, 49, 775, 51, 946, 138, 1073, 146, 1235, 211, 1606, 210, 1605, 53, 1818, 50, 1816, -182, 2102, -191, 2046, 360, 1784, 352, -347, 339, -353, -25, -208, -197, -210, -5)
 script = ExtResource("1_03j2d")
 myColour = Color(0.20723939, 0.38850328, 0.24169517, 1)
 
@@ -40,20 +43,30 @@ myColour = Color(0.20784314, 0.3882353, 0.24313726, 1)
 
 [node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1835748810]
 position = Vector2(830, -247)
-polygon = PackedVector2Array(288, -117, 385, -113, 643, -33, 631, 121, 237, 121, 232, 98, 218, 29)
+polygon = PackedVector2Array(288, -311, 931, -533, 1450, -590, 1439, -99, 1142, -101, 1137, -227, 933, -244, 931, 126, 547.84106, 123.23949, 237, 121, 188, -1, 195, -163)
 script = ExtResource("1_03j2d")
 myColour = Color(0.20784314, 0.3882353, 0.24313726, 1)
 
 [node name="Player" parent="." unique_id=1563478982 instance=ExtResource("4_03j2d")]
-position = Vector2(78, -106)
+position = Vector2(1202, -80)
 
 [node name="0gZone" parent="." unique_id=1810697687 instance=ExtResource("4_1qnt1")]
 position = Vector2(1500, -74)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="0gZone" unique_id=1660686209]
-position = Vector2(13.125, 1)
-shape = SubResource("RectangleShape2D_2yx42")
+[node name="CollisionShape2D" parent="0gZone" index="0" unique_id=1145749101]
+position = Vector2(13, -1)
+shape = SubResource("RectangleShape2D_03j2d")
+
+[node name="0gZone2" parent="." unique_id=2040119335 instance=ExtResource("4_1qnt1")]
+position = Vector2(2172, -306)
+
+[node name="CollisionShape2D" parent="0gZone2" index="0" unique_id=1145749101]
+position = Vector2(-290, 60)
+shape = SubResource("RectangleShape2D_1qnt1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1255589423]
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=2035829414 instance=ExtResource("4_hlyiy")]
+
+[editable path="0gZone"]
+[editable path="0gZone2"]
