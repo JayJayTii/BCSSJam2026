@@ -2,16 +2,9 @@
 
 [ext_resource type="Script" uid="uid://n0t16wismqhh" path="res://scripts/0g_zone.gd" id="1_ggj5r"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2yx42"]
-size = Vector2(194, 194)
-
 [node name="0gZone" type="Area2D" unique_id=1810697687]
 collision_mask = 2
 script = ExtResource("1_ggj5r")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1440609244]
-shape = SubResource("RectangleShape2D_2yx42")
-debug_color = Color(0.66142994, 0.4047127, 0.8172919, 0.41960785)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

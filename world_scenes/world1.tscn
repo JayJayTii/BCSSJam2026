@@ -117,5 +117,3 @@ scale = Vector2(0.0803937, 0.0803937)
 texture = ExtResource("9_7iwr0")
 
 [connection signal="body_entered" from="TheoSpawner" to="TheoSpawner" method="_on_body_entered"]
-
-[editable path="0gZone"]

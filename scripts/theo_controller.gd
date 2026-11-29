@@ -22,7 +22,9 @@ var thrown_texture = load("res://assets/theo_thrown.png")
 
 var throwDist:float = 60
 var throwSpeed:float = 500
-var throwVelocityMod:float = 0.3
+var throwVelocityMod:float = 0.1
+
+var reuniteVelocityMod:float = 0.7
 
 ##[param direction] gets normalised. [param carryThrough] is the percentage of velocity from the dash that will be maintained
 func dash(direction: Vector2, distance: float, speed: float, carryThrough:float):
@@ -56,7 +58,7 @@ func pickUp():
 	playerBody.reeling = false
 	playerBody.selfSprite.texture = playerBody.withTheoSprite
 	
-	playerBody.velocity = velocity + playerBody.velocity
+	playerBody.velocity = (velocity + playerBody.velocity)*reuniteVelocityMod
 	
 func throw():
 	independentTheo = true

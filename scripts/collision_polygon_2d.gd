@@ -1,5 +1,7 @@
 extends CollisionPolygon2D
 
+@export var myColour:Color = Color(0.24, 0.156, 0.105, 1.0)
+
 
 func _ready() -> void:
 	# create paper outline thing from a Polygon2D
@@ -28,5 +30,5 @@ func _ready() -> void:
 
 func _draw() -> void:
 	var canvasItem : CanvasItem = self
-	canvasItem.draw_colored_polygon(polygon, Color(0.24, 0.156, 0.105, 1.0))
+	canvasItem.draw_colored_polygon(polygon, myColour)
 	pass

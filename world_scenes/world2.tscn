@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://by4otkerf4w6t"]
+
+[ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://scripts/collision_polygon_2d.gd" id="1_03j2d"]
+[ext_resource type="PackedScene" uid="uid://ngy5s0gpsn58" path="res://prefabs/0gZone.tscn" id="4_1qnt1"]
+[ext_resource type="PackedScene" uid="uid://c07c5dmbdt8mc" path="res://player.tscn" id="4_03j2d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2yx42"]
+size = Vector2(519.75, 74.5)
+
+[node name="World2" type="Node2D" unique_id=967180841]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=280986317]
+position = Vector2(15, 10)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=324947834]
+position = Vector2(156, -92)
+polygon = PackedVector2Array(4, 3, 94, 84, 337, 98, 469, 169, 587, 179, 626, 49, 775, 51, 946, 138, 1073, 146, 1235, 211, 1606, 210, 1605, 53, 1808, 53, 1784, 352, -347, 339, -353, -25, -208, -197, -210, -5)
+script = ExtResource("1_03j2d")
+myColour = Color(0.20723939, 0.38850328, 0.24169517, 1)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=63822916]
+position = Vector2(156, -92)
+polygon = PackedVector2Array(338, 32, 254, 12, 169, -13, 344, -81, 473, -53, 541, -34, 489.58514, 1.923706, 485.84293, 53.56659, 534, 51, 519, 117, 407, 58)
+script = ExtResource("1_03j2d")
+myColour = Color(0.20723939, 0.38850328, 0.24169517, 1)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1533786930]
+position = Vector2(503, -231)
+polygon = PackedVector2Array(288, -117, 385, -113, 454, -28, 374, 108, 267, 103, 217, -89)
+script = ExtResource("1_03j2d")
+myColour = Color(0.20784314, 0.3882353, 0.24313726, 1)
+
+[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2124842652]
+position = Vector2(926.5878, 34)
+scale = Vector2(0.6676829, 1)
+polygon = PackedVector2Array(463, -82, 463, -46, 219, -59, 217, -89)
+script = ExtResource("1_03j2d")
+myColour = Color(0.20784314, 0.3882353, 0.24313726, 1)
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1835748810]
+position = Vector2(830, -247)
+polygon = PackedVector2Array(288, -117, 385, -113, 643, -33, 631, 121, 237, 121, 232, 98, 218, 29)
+script = ExtResource("1_03j2d")
+myColour = Color(0.20784314, 0.3882353, 0.24313726, 1)
+
+[node name="Player" parent="." unique_id=1563478982 instance=ExtResource("4_03j2d")]
+position = Vector2(875, -65)
+
+[node name="0gZone" parent="." unique_id=1810697687 instance=ExtResource("4_1qnt1")]
+position = Vector2(1500, -74)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="0gZone" unique_id=1660686209]
+position = Vector2(13.125, 1)
+shape = SubResource("RectangleShape2D_2yx42")
