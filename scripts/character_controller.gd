@@ -111,7 +111,7 @@ func _process(delta: float) -> void:
 	
 	
 	
-	if holdingTheo:
+	if holdingTheo and theoEntered:
 		#Using direction and not velocity because dependent on player input
 		if absf(direction.x) > 0.1:
 			selfSprite.play("walk")
