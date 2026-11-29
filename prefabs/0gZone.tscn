@@ -1,10 +1,18 @@
 [gd_scene format=3 uid="uid://ngy5s0gpsn58"]
 
 [ext_resource type="Script" uid="uid://n0t16wismqhh" path="res://scripts/0g_zone.gd" id="1_ggj5r"]
+[ext_resource type="Script" uid="uid://c1vnneqhk06nf" path="res://scripts/0g_collider.gd" id="2_tylgs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3plad"]
+size = Vector2(206.875, 265.25)
 
 [node name="0gZone" type="Area2D" unique_id=1810697687]
 collision_mask = 2
 script = ExtResource("1_ggj5r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1145749101]
+shape = SubResource("RectangleShape2D_3plad")
+script = ExtResource("2_tylgs")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
