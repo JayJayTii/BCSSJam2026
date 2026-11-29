@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://cn344q3vscnqu"]
+
+[ext_resource type="Script" uid="uid://dlh7au0u1exkl" path="res://scripts/pause_menu.gd" id="1_nov15"]
+
+[sub_resource type="Animation" id="Animation_etnfi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_nov15"]
+resource_name = "pause"
+length = 0.16666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15770583),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_etnfi"]
+_data = {
+&"RESET": SubResource("Animation_etnfi"),
+&"pause": SubResource("Animation_nov15")
+}
+
+[node name="PauseMenu" type="Control" unique_id=2035829414]
+process_mode = 3
+modulate = Color(1, 1, 1, 0)
+top_level = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nov15")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=582944038]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -83.0
+offset_top = -83.0
+offset_right = 83.0
+offset_bottom = 83.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=198749732]
+layout_mode = 2
+
+[node name="ResumeButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1945167970]
+layout_mode = 2
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1754570135]
+layout_mode = 2
+text = "Restart"
+
+[node name="ExitButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1449812286]
+layout_mode = 2
+text = "Exit to main menu"
+
+[node name="QuitButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1666782328]
+layout_mode = 2
+text = "Quit game"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1768764939]
+libraries/ = SubResource("AnimationLibrary_etnfi")
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/QuitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
