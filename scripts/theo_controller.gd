@@ -56,7 +56,6 @@ func pickUp():
 	playerBody.theoEntered = true
 	playerBody.holdingTheo = true
 	playerBody.reeling = false
-	playerBody.selfSprite.texture = playerBody.withTheoSprite
 	
 	playerBody.velocity = (velocity + playerBody.velocity)*reuniteVelocityMod
 	
