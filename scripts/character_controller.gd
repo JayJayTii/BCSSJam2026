@@ -10,7 +10,7 @@ const CAMERA_OFFSET_X = 20
 
 const TETHER_MAX_LENGTH = 125
 const TETHER_STRENGTH = 75
-const REEL_STRENGTH = 15
+const REEL_STRENGTH = 50
 var reeling:bool = false
 
 const GRAVITY_STRENGTH:Vector2 = Vector2(0,20)
@@ -25,15 +25,16 @@ var onFloor:bool
 var dashing:bool
 
 
-var throwRecoilDist:float = 60
+
+var throwRecoilDist:float = 50
 var throwRecoilSpeed:float = 500
-var throwRecoilVelocityMod:float = 0.3
+var throwRecoilVelocityMod:float = 0.2
 var throwStartDist:float = 5
 
 
-var reelDist:float = 75
+var reelDist:float = 50
 var reelSpeed:float = 500
-var reelVelocityMod:float = 0.3
+var reelVelocityMod:float = 0.2
 
 
 var theoEntered:bool = false
@@ -69,11 +70,11 @@ func dash(direction: Vector2, distance: float, speed: float, carryThrough:float)
 
 
 func doTetherImpulse (impulse:Vector2):
+	
 	#If same, both pulled
 	if zeroG == Theo.zeroG:
 		forces += impulse
 		Theo.add_impulse(-impulse)
-	
 	#If different, the floater gets pulled
 	elif Theo.zeroG:
 		Theo.add_impulse(-impulse)
@@ -99,6 +100,8 @@ func _ready() -> void:
 		selfSprite.texture = withTheoSprite
 	else:
 		selfSprite.texture = noTheoSprite
+
+
 
 var facingLeft:bool = false
 func _process(delta: float) -> void:
@@ -144,7 +147,7 @@ func _physics_process(delta: float) -> void:
 		coyoteTracker += delta
 		onFloor = (coyoteTracker < coyoteMax)
 	
-	if Input.is_action_just_pressed("throw") and theoEntered:
+	if Input.is_action_just_pressed("throw") and theoEntered and not dashing:
 		if holdingTheo:
 			dash(-get_local_mouse_position(), throwRecoilDist, throwRecoilSpeed, throwRecoilVelocityMod)
 			Theo.position = (position + get_local_mouse_position().normalized() * throwStartDist)
@@ -155,30 +158,39 @@ func _physics_process(delta: float) -> void:
 		else:
 			var toTheo:Vector2 = position.direction_to(Theo.position)
 			doTetherDash(toTheo, reelDist, reelSpeed, reelVelocityMod)
+			Theo.selfCollider.disabled = true
+			
 			reeling = true
 	
-	#Resets because active forces should be applied each tick
-	forces = Vector2(0,0)
 	
+	
+	#4 physics cases
 	if zeroG:
-		pass
-	elif not dashing:
-		forces += GRAVITY_STRENGTH
+		if dashing:
+			pass
+		else:
+			#Regardless of gravity, but in zero g adding directly to velocity is also fine
+			#Apply f = ma
+			velocity += forces * delta * 60
 		
-		if onFloor:
-			forces.x -= FRICTION * velocity.x
-			forces.x += SPEED * direction.x
+	else:
+		if dashing:
+			pass
+		else:
+			forces += GRAVITY_STRENGTH
 			
 			if onFloor:
 				forces.x -= FRICTION * velocity.x
 				forces.x += SPEED * direction.x
+				
+				if Input.is_action_just_pressed("jump"):
+					forces.y += JUMP_FORCE
 			
-			if Input.is_action_just_pressed("jump"):
-				forces.y += JUMP_FORCE
-		
-		forces -= AIR_RESISTANCE * velocity
-		
-	#Regardless of gravity, but in zero g adding directly to velocity is also fine
-	#Apply f = ma
-	velocity += forces * delta * 60
+			forces -= AIR_RESISTANCE * velocity
+			
+			
+			#Regardless of gravity, but in zero g adding directly to velocity is also fine
+			#Apply f = ma
+			velocity += forces * delta * 60
+	
 	move_and_slide()
