@@ -1,16 +1,60 @@
 [gd_scene format=3 uid="uid://c07c5dmbdt8mc"]
 
 [ext_resource type="Script" uid="uid://bkhk3wc6v0uv5" path="res://scripts/character_controller.gd" id="1_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://cwstrph407ys0" path="res://assets/madeline_side_no_theo.png" id="3_b26j0"]
 [ext_resource type="Script" uid="uid://dei52a3i8wvk6" path="res://scripts/camera.gd" id="3_hqtel"]
 [ext_resource type="PackedScene" uid="uid://5rsjtelrlwxf" path="res://theo.tscn" id="3_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://cd7c3fw8hyty8" path="res://assets/madeline_side_theo.png" id="3_nvl01"]
 [ext_resource type="Texture2D" uid="uid://dlywk7qjgjlen" path="res://assets/square.png" id="3_sweqy"]
 [ext_resource type="Texture2D" uid="uid://ba15f7ffue7l4" path="res://assets/tether.png" id="4_hqtel"]
+[ext_resource type="Texture2D" uid="uid://rd31wk6m8dqd" path="res://assets/madeline_walk/right_contact.png" id="4_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://dels7f6vaoe6r" path="res://assets/madeline_walk/switch_right.png" id="5_nvl01"]
+[ext_resource type="Texture2D" uid="uid://cuxsehytsj65j" path="res://assets/madeline_walk/left_contact.png" id="6_ivps1"]
+[ext_resource type="Texture2D" uid="uid://77kumho1jiip" path="res://assets/madeline_walk/switch_left.png" id="7_urp6f"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e2o6t"]
 radius = 6.0
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_i3pqv"]
-load_path = "res://.godot/imported/madeline_side_theo.png-8bb12d6bc3e864fad945eb980dd9a2b2.ctex"
+[sub_resource type="SpriteFrames" id="SpriteFrames_88fn4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_b26j0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_nvl01")
+}],
+"loop": 1,
+"name": &"theo_default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"theo_walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_n7ghd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_nvl01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ivps1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_urp6f")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="Animation" id="Animation_sweqy"]
 length = 0.001
@@ -59,10 +103,11 @@ script = ExtResource("1_i3pqv")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCharacterBody2D" unique_id=497661735]
 shape = SubResource("CapsuleShape2D_e2o6t")
 
-[node name="Sprite2D" type="Sprite2D" parent="PlayerCharacterBody2D" unique_id=1162602858]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="PlayerCharacterBody2D" unique_id=1308826379]
 position = Vector2(0.99999994, -2.9999998)
 scale = Vector2(0.06, 0.06)
-texture = SubResource("CompressedTexture2D_i3pqv")
+sprite_frames = SubResource("SpriteFrames_88fn4")
+animation = &"theo_default"
 
 [node name="Camera2D" type="Camera2D" parent="PlayerCharacterBody2D" unique_id=402195757]
 offset = Vector2(30, -30)

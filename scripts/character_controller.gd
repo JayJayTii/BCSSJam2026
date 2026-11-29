@@ -16,6 +16,7 @@ var reeling:bool = false
 const GRAVITY_STRENGTH:Vector2 = Vector2(0,20)
 var zeroG:bool = false
 
+var direction:Vector2
 var forces:Vector2
 
 const coyoteMax:float = 0.2
@@ -40,7 +41,7 @@ var reelVelocityMod:float = 0.2
 var theoEntered:bool = false
 var holdingTheo:bool = true
 @onready var Theo:Node2D = $"../Theo/TheoCharacterBody2D"
-@onready var selfSprite:Sprite2D = $"Sprite2D"
+@onready var selfSprite:AnimatedSprite2D = $"Sprite2D"
 @onready var tether:Line2D = $"../Tether"
 
 var noTheoSprite = load("res://assets/madeline_side_no_theo.png")
@@ -96,19 +97,34 @@ func doTetherDash (direction: Vector2, distance: float, speed: float, carryThrou
 
 func _ready() -> void:
 	theoEntered = self.get_parent().get_meta("start_with_theo", false)
-	if theoEntered:
-		selfSprite.texture = withTheoSprite
-	else:
-		selfSprite.texture = noTheoSprite
 
 
 
 var facingLeft:bool = false
+var walking:bool = false
+
 func _process(delta: float) -> void:
 	if absf(velocity.x) > 0.001:
 		facingLeft = velocity.x < 0
 	
 	selfSprite.flip_h = facingLeft
+	
+	
+	
+	if holdingTheo:
+		#Using direction and not velocity because dependent on player input
+		if absf(direction.x) > 0.1:
+			selfSprite.play("walk")
+		else:
+			selfSprite.play("theo_default")
+	else:
+		if absf(direction.x) > 0.1:
+			selfSprite.play("walk")
+		else:
+			selfSprite.play("default")
+	
+	
+	
 	var curOffset = get_node("Camera2D").offset
 	get_node("Camera2D").offset = curOffset.lerp(Vector2(CAMERA_OFFSET_X * (-1 if facingLeft else 1), curOffset.y), 5 * delta)
 	
@@ -116,7 +132,10 @@ func _process(delta: float) -> void:
 		tether.points = [Theo.position, position]
 	else:
 		tether.points = []
-		
+	
+	
+
+
 func _physics_process(delta: float) -> void:
 	#Resets because active forces should be applied each tick
 	forces = Vector2(0,0)
@@ -137,7 +156,7 @@ func _physics_process(delta: float) -> void:
 	
 	
 	#Get joystick direction
-	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")	
+	direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
 	#Be a lil generous with the whole on floor thing
 	if is_on_floor():
@@ -153,7 +172,6 @@ func _physics_process(delta: float) -> void:
 			Theo.position = (position + get_local_mouse_position().normalized() * throwStartDist)
 			Theo.throw()
 			holdingTheo = false
-			selfSprite.texture = noTheoSprite
 		
 		else:
 			var toTheo:Vector2 = position.direction_to(Theo.position)
