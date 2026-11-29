@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="TheoIsSticky"
-run/main_scene="uid://uc1blod7fh8j"
+run/main_scene="uid://dejma3kordobs"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

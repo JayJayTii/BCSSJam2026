@@ -38,7 +38,6 @@ func shake(time:float, strength: float):
 	if not shaking:
 		shaking = true
 		while elapsed_time < remaining_time:
-			
 			#gradually decay the strength
 			current_strength = lerpf(current_strength, 0, elapsed_time/remaining_time)
 			

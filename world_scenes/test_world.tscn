@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://scripts/collision_polygon_2d.gd" id="1_w8xex"]
 [ext_resource type="PackedScene" uid="uid://c07c5dmbdt8mc" path="res://player.tscn" id="2_d1gd3"]
 [ext_resource type="PackedScene" uid="uid://ngy5s0gpsn58" path="res://prefabs/0gZone.tscn" id="3_s0vy1"]
+[ext_resource type="PackedScene" uid="uid://jdva4uoq7udu" path="res://prefabs/camera_zoom_trigger.tscn" id="4_41yx0"]
 
 [node name="TestWorld" type="Node2D" unique_id=1164587745]
 
@@ -18,5 +19,12 @@ metadata/flipNormals = true
 position = Vector2(4, -170)
 
 [node name="0gZone" parent="." unique_id=1810697687 instance=ExtResource("3_s0vy1")]
-position = Vector2(1.9999847, -877)
+position = Vector2(2, -920.51)
 scale = Vector2(8.441889, 6.4868155)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1838286935]
+
+[node name="CameraZoomTrigger" parent="Node2D" unique_id=928118441 instance=ExtResource("4_41yx0")]
+position = Vector2(-5, -191)
+scale = Vector2(5.7927685, 7.064009)
+metadata/zoom = 4.0

@@ -17,7 +17,10 @@ var independentTheo:bool = true
 
 @onready var playerBody:CharacterBody2D = $"../../PlayerCharacterBody2D"
 
-var throwDist:float = 50
+var forwards_texture = load("res://assets/theo_forwards.png")
+var thrown_texture = load("res://assets/theo_thrown.png")
+
+var throwDist:float = 60
 var throwSpeed:float = 500
 var throwVelocityMod:float = 0.1
 
@@ -46,9 +49,9 @@ func pickUp():
 	selfCollider.set_deferred("disabled", true)
 	pickupDetector.get_child(0).set_deferred("disabled", true)
 
-	if not playerBody.theoEntered:
-		var x = func doZoomOut(): playerBody.get_node("Camera2D").zoom_to(2)
-		get_tree().create_timer(1.5).timeout.connect(x)
+	#if not playerBody.theoEntered:
+	#	var x = func doZoomOut(): playerBody.get_node("Camera2D").zoom_to(2)
+	#	get_tree().create_timer(1.5).timeout.connect(x)
 		
 	playerBody.theoEntered = true
 	playerBody.holdingTheo = true
@@ -61,6 +64,7 @@ func throw():
 	independentTheo = true
 	selfSprite.visible = true
 	selfCollider.disabled = false
+	selfSprite.texture = thrown_texture
 	dash(- position.direction_to(playerBody.position), throwDist, throwSpeed, throwVelocityMod)
 	
 	pickupDetector.get_child(0).set_deferred("disabled", true)
@@ -102,7 +106,10 @@ func _physics_process(delta: float) -> void:
 		#Apply f = ma
 		velocity += forces * delta * 60
 		
-		move_and_slide()
+		var result = move_and_slide()
+		if result and independentTheo:
+			selfSprite.texture = forwards_texture
+			
 		selfSprite.rotation += velocity.x / 400
 	
 	#Resets because active forces should be applied each tick
