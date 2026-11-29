@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cnknnkqolwui8" path="res://scripts/world1.gd" id="1_f2w6l"]
 [ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://scripts/collision_polygon_2d.gd" id="1_rf4cw"]
+[ext_resource type="PackedScene" uid="uid://cn344q3vscnqu" path="res://PauseMenu.tscn" id="2_7iwr0"]
 [ext_resource type="PackedScene" uid="uid://jdva4uoq7udu" path="res://prefabs/camera_zoom_trigger.tscn" id="3_s113l"]
 [ext_resource type="Script" uid="uid://4q25x7q81dv3" path="res://scripts/theo_spawner.gd" id="4_f2w6l"]
 [ext_resource type="Texture2D" uid="uid://gatohkvh6xmg" path="res://assets/temp_controls1.png" id="6_ay8s2"]
@@ -14,6 +15,10 @@ size = Vector2(35, 121)
 
 [node name="World1" type="Node2D" unique_id=967180841]
 script = ExtResource("1_f2w6l")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1442126910]
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=2035829414 instance=ExtResource("2_7iwr0")]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=280986317]
 

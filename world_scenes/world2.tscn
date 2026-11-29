@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://scripts/collision_polygon_2d.gd" id="1_03j2d"]
 [ext_resource type="PackedScene" uid="uid://ngy5s0gpsn58" path="res://prefabs/0gZone.tscn" id="4_1qnt1"]
 [ext_resource type="PackedScene" uid="uid://c07c5dmbdt8mc" path="res://player.tscn" id="4_03j2d"]
+[ext_resource type="PackedScene" uid="uid://cn344q3vscnqu" path="res://PauseMenu.tscn" id="4_hlyiy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2yx42"]
 size = Vector2(519.75, 74.5)
@@ -44,7 +45,7 @@ script = ExtResource("1_03j2d")
 myColour = Color(0.20784314, 0.3882353, 0.24313726, 1)
 
 [node name="Player" parent="." unique_id=1563478982 instance=ExtResource("4_03j2d")]
-position = Vector2(875, -65)
+position = Vector2(78, -106)
 
 [node name="0gZone" parent="." unique_id=1810697687 instance=ExtResource("4_1qnt1")]
 position = Vector2(1500, -74)
@@ -52,3 +53,7 @@ position = Vector2(1500, -74)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="0gZone" unique_id=1660686209]
 position = Vector2(13.125, 1)
 shape = SubResource("RectangleShape2D_2yx42")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1255589423]
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=2035829414 instance=ExtResource("4_hlyiy")]
