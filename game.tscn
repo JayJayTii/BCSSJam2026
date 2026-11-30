@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cgpu8jgvjp86n" path="res://assets/stars.png" id="3_feb5d"]
 [ext_resource type="PackedScene" uid="uid://hl631iy5wdv2" path="res://world_scenes/world3.tscn" id="4_ryrav"]
 [ext_resource type="PackedScene" uid="uid://cn344q3vscnqu" path="res://PauseMenu.tscn" id="5_7jktm"]
+[ext_resource type="PackedScene" uid="uid://cwvpfu2325qo6" path="res://world_scenes/world4.tscn" id="7_eow3j"]
 
 [sub_resource type="Gradient" id="Gradient_rf4cw"]
 offsets = PackedFloat32Array(0.021634616, 0.29567307, 0.6754808, 1)
@@ -17,7 +18,6 @@ gradient = SubResource("Gradient_rf4cw")
 [node name="Game" type="Node2D" unique_id=1128685812]
 
 [node name="Player" parent="." unique_id=210275311 instance=ExtResource("1_80nbo")]
-position = Vector2(-485, -3)
 metadata/start_with_theo = false
 
 [node name="World1" parent="." unique_id=1823944839 instance=ExtResource("2_e2o6t")]
@@ -28,6 +28,9 @@ position = Vector2(3399, -92)
 
 [node name="World3" parent="." unique_id=1887794723 instance=ExtResource("4_ryrav")]
 position = Vector2(2087, -90)
+
+[node name="World4" parent="." unique_id=1759818219 instance=ExtResource("7_eow3j")]
+position = Vector2(5977, -363)
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1188218720]
 scroll_ignore_camera_zoom = true

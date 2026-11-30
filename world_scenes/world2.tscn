@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://scripts/collision_polygon_2d.gd" id="1_03j2d"]
 [ext_resource type="Texture2D" uid="uid://byp5jx61egifg" path="res://assets/temp_controls5.png" id="3_ewfw4"]
 [ext_resource type="PackedScene" uid="uid://ngy5s0gpsn58" path="res://prefabs/0gZone.tscn" id="4_1qnt1"]
-[ext_resource type="PackedScene" uid="uid://c07c5dmbdt8mc" path="res://player.tscn" id="4_03j2d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_03j2d"]
 size = Vector2(524, 66)
@@ -115,9 +114,6 @@ texture = ExtResource("3_ewfw4")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1098601007]
 libraries/ = SubResource("AnimationLibrary_hlyiy")
 autoplay = &"controls5_spin"
-
-[node name="Player" parent="." unique_id=1563478982 instance=ExtResource("4_03j2d")]
-position = Vector2(1148, -97)
 
 [editable path="0gZone"]
 [editable path="0gZone2"]
