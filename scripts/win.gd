@@ -6,10 +6,15 @@ func takeOff (cam:Camera2D):
 		
 	cam.shake(100, 2)
 	await get_tree().create_timer(2).timeout
-	
+	$Sprite2D.play("takeoff")
 	
 	var tween = get_tree().create_tween()
 	tween.tween_property(self, "position", Vector2(0,-100), 0.5)
+	
+	await get_tree().create_timer(0.4).timeout
+	var rtween = get_tree().create_tween()
+	rtween.tween_property(self, "rotation_degrees", 37, 0.3)
+	
 	cam.shake(500, 3)
 	await get_tree().create_timer(3).timeout
 	

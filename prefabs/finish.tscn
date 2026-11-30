@@ -2,11 +2,32 @@
 
 [ext_resource type="Script" uid="uid://cnknnkqolwui8" path="res://scripts/world1.gd" id="1_hc2q6"]
 [ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://scripts/collision_polygon_2d.gd" id="2_22d3x"]
+[ext_resource type="PackedScene" uid="uid://c07c5dmbdt8mc" path="res://player.tscn" id="3_22d3x"]
+[ext_resource type="Texture2D" uid="uid://eicj4xtxeic8" path="res://assets/end.png" id="4_8fglq"]
+[ext_resource type="Texture2D" uid="uid://8genwuk4bvem" path="res://assets/saucer_sprite_no_smoke.png" id="4_22d3x"]
 [ext_resource type="Script" uid="uid://cb4q35o1dpjsl" path="res://scripts/win.gd" id="5_8fglq"]
-[ext_resource type="Texture2D" uid="uid://dyfg0sewuc478" path="res://icon.svg" id="6_lbwop"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2yx42"]
 radius = 20.024984
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2yx42"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_8fglq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_22d3x")
+}],
+"loop": 1,
+"name": &"takeoff",
+"speed": 5.0
+}]
 
 [node name="World1" type="Node2D" unique_id=967180841]
 script = ExtResource("1_hc2q6")
@@ -20,16 +41,18 @@ script = ExtResource("2_22d3x")
 metadata/flipNormals = true
 
 [node name="Area2D" type="Area2D" parent="." unique_id=508866098]
+position = Vector2(16, 6)
 collision_mask = 2
 script = ExtResource("5_8fglq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=592002896]
-position = Vector2(26, 23)
 shape = SubResource("CircleShape2D_2yx42")
 
-[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=762813231]
-position = Vector2(27, 23)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("6_lbwop")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=203934783]
+scale = Vector2(0.08666667, 0.08666667)
+sprite_frames = SubResource("SpriteFrames_2yx42")
+
+[node name="Player" parent="Area2D" unique_id=1563478982 instance=ExtResource("3_22d3x")]
+position = Vector2(-63, -9)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
