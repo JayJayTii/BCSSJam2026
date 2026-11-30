@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://cnknnkqolwui8" path="res://scripts/world1.gd" id="1_hc2q6"]
 [ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://scripts/collision_polygon_2d.gd" id="2_22d3x"]
 [ext_resource type="Texture2D" uid="uid://eicj4xtxeic8" path="res://assets/end.png" id="4_8fglq"]
-[ext_resource type="Texture2D" uid="uid://8genwuk4bvem" path="res://assets/saucer_sprite_no_smoke.png" id="4_22d3x"]
 [ext_resource type="Script" uid="uid://cb4q35o1dpjsl" path="res://scripts/win.gd" id="5_8fglq"]
 [ext_resource type="Texture2D" uid="uid://y7x0gx654wrw" path="res://assets/end_clean.png" id="5_lbwop"]
 
@@ -23,9 +22,6 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("5_lbwop")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_22d3x")
 }],
 "loop": 1,
 "name": &"takeoff",
