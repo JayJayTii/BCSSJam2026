@@ -9,8 +9,8 @@ const FRICTION = 0.3
 const CAMERA_OFFSET_X = 20
 
 const TETHER_MAX_LENGTH = 125
-const TETHER_STRENGTH = 75
-const REEL_STRENGTH = 50
+const TETHER_STRENGTH = 50
+const REEL_STRENGTH = 150
 var reeling:bool = false
 
 const GRAVITY_STRENGTH:Vector2 = Vector2(0,20)
@@ -18,6 +18,12 @@ var zeroG:bool = false
 
 var direction:Vector2
 var forces:Vector2
+
+const throwTimeout:float = 0.4
+var throwTimeoutTracker:float
+
+const reelFailTimeout:float = 2
+var reelFailTimeoutTracker:float
 
 const coyoteMax:float = 0.2
 var coyoteTracker:float
@@ -33,9 +39,9 @@ var throwRecoilVelocityMod:float = 0.2
 var throwStartDist:float = 5
 
 
-var reelDist:float = 50
+var reelDist:float = 100
 var reelSpeed:float = 500
-var reelVelocityMod:float = 0.2
+var reelVelocityMod:float = 0.8
 
 
 var theoEntered:bool = false
@@ -75,24 +81,26 @@ func doTetherImpulse (impulse:Vector2):
 	#If same, both pulled
 	if zeroG == Theo.zeroG:
 		forces += impulse
-		Theo.add_impulse(-impulse)
+		#Theo.add_impulse(-impulse)
 	#If different, the floater gets pulled
 	elif Theo.zeroG:
-		Theo.add_impulse(-impulse)
+		#Theo.add_impulse(-impulse)
+		pass
 	else:
 		forces += impulse
 
-func doTetherDash (direction: Vector2, distance: float, speed: float, carryThrough:float):
+func doTetherDash (point: Vector2, distance: float, speed: float, carryThrough:float):
 	#If same, both pulled
 	if zeroG == Theo.zeroG:
-		dash(direction, distance, speed, carryThrough)
-		Theo.dash(-direction, distance, speed, carryThrough)
+		dash(point, distance, speed, carryThrough)
+		# Theo.dash(-point, distance, speed, carryThrough)
 	
 	#If different, the floater gets pulled
 	elif Theo.zeroG:
-		Theo.dash(-direction, distance, speed, carryThrough)
+		#Theo.dash(-point, distance, speed, carryThrough)
+		pass
 	else:
-		dash(direction, distance, speed, carryThrough)
+		dash(point, distance, speed, carryThrough)
 
 
 func _ready() -> void:
@@ -149,8 +157,9 @@ func _physics_process(delta: float) -> void:
 	
 	if reeling:
 		var impulse = REEL_STRENGTH * (Theo.position - position).normalized()
-		
 		doTetherImpulse(impulse)
+		if reelFailTimeoutTracker < 0:
+			Theo.pickUp()
 	
 	
 	
@@ -165,19 +174,22 @@ func _physics_process(delta: float) -> void:
 	else:
 		coyoteTracker += delta
 		onFloor = (coyoteTracker < coyoteMax)
+		
+	throwTimeoutTracker -= delta
+	reelFailTimeoutTracker -= delta
 	
-	if Input.is_action_just_pressed("throw") and theoEntered and not dashing:
+	if Input.is_action_just_pressed("throw") and throwTimeoutTracker < 0 and theoEntered and not dashing:
 		if holdingTheo:
-			dash(-get_local_mouse_position(), throwRecoilDist, throwRecoilSpeed, throwRecoilVelocityMod)
+			# dash(-get_local_mouse_position(), throwRecoilDist, throwRecoilSpeed, throwRecoilVelocityMod)
 			Theo.position = (position + get_local_mouse_position().normalized() * throwStartDist)
 			Theo.throw()
 			holdingTheo = false
-		
+			throwTimeoutTracker = throwTimeout
 		else:
 			var toTheo:Vector2 = position.direction_to(Theo.position)
 			doTetherDash(toTheo, reelDist, reelSpeed, reelVelocityMod)
-			Theo.selfCollider.disabled = true
-			
+			# Theo.selfCollider.disabled = true
+			reelFailTimeoutTracker = reelFailTimeout
 			reeling = true
 	
 	
@@ -197,10 +209,10 @@ func _physics_process(delta: float) -> void:
 		else:
 			forces += GRAVITY_STRENGTH
 			
-			if onFloor:
-				forces.x -= FRICTION * velocity.x
-				forces.x += SPEED * direction.x
+			forces.x -= FRICTION * velocity.x
+			forces.x += SPEED * direction.x
 				
+			if onFloor:
 				if Input.is_action_just_pressed("jump"):
 					forces.y += JUMP_FORCE
 			

@@ -20,9 +20,9 @@ var independentTheo:bool = true
 var forwards_texture = load("res://assets/theo_forwards.png")
 var thrown_texture = load("res://assets/theo_thrown.png")
 
-var throwDist:float = 60
+var throwDist:float = 120
 var throwSpeed:float = 500
-var throwVelocityMod:float = 0.1
+var throwVelocityMod:float = 0.5
 
 var reuniteVelocityMod:float = 0.7
 
