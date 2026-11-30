@@ -32,7 +32,7 @@ myColour = Color(0.16470589, 0.1882353, 0.24313726, 1)
 z_index = 2
 position = Vector2(2967, -56)
 scale = Vector2(0.98916173, 1)
-polygon = PackedVector2Array(381.13086, -5, 342.71448, 137, -208.2572, 137, -210, -5)
+polygon = PackedVector2Array(991.7488, -5, 342.71448, 137, -208.2572, 137, -210, -5)
 script = ExtResource("1_f31t4")
 myColour = Color(0.16470589, 0.1882353, 0.24313726, 1)
 
@@ -124,6 +124,22 @@ shape = SubResource("RectangleShape2D_8dvlb")
 [node name="RespawnPoint" type="Node2D" parent="RespawnTrigger2" unique_id=201931798]
 position = Vector2(-729, -24)
 
+[node name="RespawnTrigger3" type="Node2D" parent="." unique_id=1194867445]
+position = Vector2(4111, -72)
+script = ExtResource("4_arhcp")
+
+[node name="Area2D" type="Area2D" parent="RespawnTrigger3" unique_id=1320586173]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RespawnTrigger3/Area2D" unique_id=1804381030]
+position = Vector2(127, 490.068)
+scale = Vector2(70.16578, 3.624404)
+shape = SubResource("RectangleShape2D_8dvlb")
+
+[node name="RespawnPoint" type="Node2D" parent="RespawnTrigger3" unique_id=943404369]
+position = Vector2(-826, -24)
+
 [node name="CameraZoomTrigger" parent="." unique_id=928118441 instance=ExtResource("5_8dvlb")]
 position = Vector2(1535.0001, -94)
 scale = Vector2(6.4289265, 9.098696)
@@ -144,6 +160,11 @@ position = Vector2(1400, -95.999985)
 scale = Vector2(2.1827679, 10.583611)
 metadata/zoom = 2.0
 
+[node name="CameraZoomTrigger7" parent="." unique_id=1962556239 instance=ExtResource("5_8dvlb")]
+position = Vector2(3351, -129)
+scale = Vector2(2.1827679, 10.583611)
+metadata/zoom = 2.0
+
 [node name="CameraZoomTrigger5" parent="." unique_id=1395049333 instance=ExtResource("5_8dvlb")]
 position = Vector2(1442, -396.99994)
 scale = Vector2(2.1827679, 10.583611)
@@ -156,3 +177,4 @@ metadata/zoom = 2.0
 
 [connection signal="body_entered" from="RespawnTrigger/Area2D" to="RespawnTrigger" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="RespawnTrigger2/Area2D" to="RespawnTrigger2" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="RespawnTrigger3/Area2D" to="RespawnTrigger3" method="_on_area_2d_body_entered"]
