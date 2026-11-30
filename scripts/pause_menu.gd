@@ -22,14 +22,14 @@ func _on_resume_button_pressed() -> void:
 
 func _on_restart_button_pressed() -> void:
 	resume()
-	call_deferred("get_tree().reload_current_scene()")
+	get_tree().call_deferred("reload_current_scene")
 	
 
 func _on_quit_button_pressed() -> void:
-	call_deferred("get_tree().quit()")
+	get_tree().call_deferred("quit")
 
 func _on_exit_button_pressed() -> void:
-	call_deferred("get_tree().change_scene_to_file('res://world_scenes/opening.tscn')")
+	get_tree().call_deferred("change_scene_to_file",'res://world_scenes/opening.tscn')
 	
 
 func _process(delta: float) -> void:
