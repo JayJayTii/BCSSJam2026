@@ -9,7 +9,7 @@ const FRICTION = 0.3
 const CAMERA_OFFSET_X = 20
 
 const TETHER_MAX_LENGTH = 125
-const TETHER_STRENGTH = 50
+const TETHER_STRENGTH = 4
 const REEL_STRENGTH = 150
 var reeling:bool = false
 
@@ -19,7 +19,7 @@ var zeroG:bool = false
 var direction:Vector2
 var forces:Vector2
 
-const throwTimeout:float = 1
+const throwTimeout:float = 0.5
 var throwTimeoutTracker:float
 
 const reelFailTimeout:float = 2
@@ -152,7 +152,8 @@ func _physics_process(delta: float) -> void:
 	var tetherLength = (Theo.position - position).length()
 	
 	if not holdingTheo and tetherLength > TETHER_MAX_LENGTH:
-		var impulse = TETHER_STRENGTH * (Theo.position - position).normalized()
+		var dist = tetherLength - TETHER_MAX_LENGTH
+		var impulse = TETHER_STRENGTH * dist * (Theo.position - position).normalized()
 		doTetherImpulse(impulse)
 	
 	if reeling:

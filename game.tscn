@@ -2,7 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://c07c5dmbdt8mc" path="res://player.tscn" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://qnkhl4giidm2" path="res://world_scenes/world1.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://by4otkerf4w6t" path="res://world_scenes/world2.tscn" id="3_fc0e3"]
 [ext_resource type="Texture2D" uid="uid://cgpu8jgvjp86n" path="res://assets/stars.png" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://hl631iy5wdv2" path="res://world_scenes/world3.tscn" id="4_ryrav"]
+[ext_resource type="PackedScene" uid="uid://cn344q3vscnqu" path="res://PauseMenu.tscn" id="5_7jktm"]
 
 [sub_resource type="Gradient" id="Gradient_rf4cw"]
 offsets = PackedFloat32Array(0.021634616, 0.29567307, 0.6754808, 1)
@@ -19,6 +22,12 @@ metadata/start_with_theo = false
 
 [node name="World1" parent="." unique_id=1823944839 instance=ExtResource("2_e2o6t")]
 position = Vector2(-479, 12)
+
+[node name="World2" parent="." unique_id=967180841 instance=ExtResource("3_fc0e3")]
+position = Vector2(3399, -92)
+
+[node name="World3" parent="." unique_id=1887794723 instance=ExtResource("4_ryrav")]
+position = Vector2(2087, -90)
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1188218720]
 scroll_ignore_camera_zoom = true
@@ -76,3 +85,7 @@ scale = Vector2(2.05, 2.05)
 texture = ExtResource("3_feb5d")
 region_enabled = true
 region_rect = Rect2(0, 0, 10000, 5000)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=798707844]
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=2035829414 instance=ExtResource("5_7jktm")]

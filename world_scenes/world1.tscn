@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cnknnkqolwui8" path="res://scripts/world1.gd" id="1_f2w6l"]
 [ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://scripts/collision_polygon_2d.gd" id="1_rf4cw"]
-[ext_resource type="PackedScene" uid="uid://cn344q3vscnqu" path="res://PauseMenu.tscn" id="2_7iwr0"]
 [ext_resource type="PackedScene" uid="uid://jdva4uoq7udu" path="res://prefabs/camera_zoom_trigger.tscn" id="3_s113l"]
 [ext_resource type="Script" uid="uid://4q25x7q81dv3" path="res://scripts/theo_spawner.gd" id="4_f2w6l"]
 [ext_resource type="Texture2D" uid="uid://gatohkvh6xmg" path="res://assets/temp_controls1.png" id="6_ay8s2"]
@@ -16,21 +15,19 @@ size = Vector2(35, 121)
 [node name="World1" type="Node2D" unique_id=967180841]
 script = ExtResource("1_f2w6l")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1442126910]
-
-[node name="PauseMenu" parent="CanvasLayer" unique_id=2035829414 instance=ExtResource("2_7iwr0")]
-
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=280986317]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1653601204]
 position = Vector2(301, 633)
-polygon = PackedVector2Array(-548.57324, -627.417, -82.57321, -627.417, 252.42679, -699.417, 548.42676, -699.417, 548.42676, -757.417, 795, -759, 796, -701, 1045, -703, 1044, -824, 2831, -822.417, 2905, 756.583, -654.57324, 710.583, -2194.5732, 884.583, -2210.5732, -2430.417, -674.57324, -2069.417, -674.57324, -787.417, -642.57324, -707.417)
+polygon = PackedVector2Array(-548.57324, -627.417, -82.57321, -627.417, 252.42679, -699.417, 548.42676, -699.417, 548.42676, -757.417, 795, -759, 796, -701, 1045, -703, 1044, -824, 2218, -822.417, 2452, 756.583, -654.57324, 710.583, -2194.5732, 884.583, -2210.5732, -2430.417, -674.57324, -2069.417, -674.57324, -787.417, -642.57324, -707.417)
 script = ExtResource("1_rf4cw")
+myColour = Color(0.20784314, 0.3882353, 0.24313726, 1)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1179285425]
 position = Vector2(1807, 510)
 polygon = PackedVector2Array(-514, -700, -667, -688, -633, -628, -549, -617)
 script = ExtResource("1_rf4cw")
+myColour = Color(0.21176471, 0.23921569, 0.30588236, 1)
 metadata/flipNormals = true
 
 [node name="CameraZoomTrigger" parent="." unique_id=928118441 instance=ExtResource("3_s113l")]
