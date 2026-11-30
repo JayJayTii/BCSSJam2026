@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://bcjaty5gxn7o6"]
+
+[ext_resource type="Script" uid="uid://b8wse3lq06nh5" path="res://world_scenes/ending.gd" id="1_d6hco"]
+[ext_resource type="Script" uid="uid://d3bbsgroc2ioj" path="res://scripts/opening_parallax_background.gd" id="2_5bqbe"]
+[ext_resource type="Texture2D" uid="uid://cgpu8jgvjp86n" path="res://assets/stars.png" id="6_0fcca"]
+
+[node name="Ending" type="Node2D" unique_id=672768761]
+script = ExtResource("1_d6hco")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=235005604]
+position = Vector2(-382, -6)
+zoom = Vector2(3.485, 3.485)
+
+[node name="ReplayButton" type="Button" parent="." unique_id=1095820776]
+offset_left = -459.0
+offset_top = -34.0
+offset_right = -418.0
+offset_bottom = -3.0
+text = "Play again?"
+
+[node name="QuitButton" type="Button" parent="." unique_id=1419825429]
+offset_left = -459.0
+offset_top = 5.0
+offset_right = -417.0
+offset_bottom = 36.0
+text = "Quit
+"
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=2054996143]
+scroll_ignore_camera_zoom = true
+script = ExtResource("2_5bqbe")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1033592765]
+motion_scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=941642328]
+texture_repeat = 2
+position = Vector2(164.99998, -8)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("6_0fcca")
+region_enabled = true
+region_rect = Rect2(0, 0, 10000, 5000)
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1875435921]
+position = Vector2(-640, -312)
+motion_scale = Vector2(0.23, 0.23)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2" unique_id=1996671705]
+texture_repeat = 2
+position = Vector2(164.99998, -8)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("6_0fcca")
+region_enabled = true
+region_rect = Rect2(0, 0, 10000, 5000)
+
+[node name="ParallaxLayer3" type="ParallaxLayer" parent="ParallaxBackground" unique_id=795415517]
+position = Vector2(1824, 522)
+motion_scale = Vector2(0.15, 0.15)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer3" unique_id=1999372254]
+texture_repeat = 2
+position = Vector2(164.99998, -8)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("6_0fcca")
+region_enabled = true
+region_rect = Rect2(0, 0, 10000, 5000)
+
+[node name="ParallaxLayer4" type="ParallaxLayer" parent="ParallaxBackground" unique_id=95680262]
+position = Vector2(-560, 764)
+motion_scale = Vector2(0.02, 0.02)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer4" unique_id=938293919]
+texture_repeat = 2
+position = Vector2(164.99998, -8)
+scale = Vector2(2.05, 2.05)
+texture = ExtResource("6_0fcca")
+region_enabled = true
+region_rect = Rect2(0, 0, 10000, 5000)
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1308931666]
+offset_left = -420.0
+offset_top = -66.0
+offset_right = -302.0
+offset_bottom = -43.0
+text = "You win!!"
+
+[connection signal="pressed" from="ReplayButton" to="." method="_on_replay_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]
