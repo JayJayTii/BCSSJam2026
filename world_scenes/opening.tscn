@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://de3vmq3r8fchp" path="res://scripts/shakeable_camera.gd" id="2_x516v"]
 [ext_resource type="Texture2D" uid="uid://dlywk7qjgjlen" path="res://assets/square.png" id="3_00g61"]
 [ext_resource type="Texture2D" uid="uid://cgpu8jgvjp86n" path="res://assets/stars.png" id="6_hueet"]
+[ext_resource type="Script" uid="uid://d3bbsgroc2ioj" path="res://scripts/opening_parallax_background.gd" id="6_yygq3"]
 
 [sub_resource type="Animation" id="Animation_wxlvm"]
 length = 0.001
@@ -175,6 +176,7 @@ text = "Quit
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=2054996143]
 scroll_ignore_camera_zoom = true
+script = ExtResource("6_yygq3")
 
 [node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1033592765]
 motion_scale = Vector2(0.2, 0.2)
@@ -228,7 +230,7 @@ offset_left = -489.0
 offset_top = -65.0
 offset_right = -371.0
 offset_bottom = -42.0
-text = "Theo is Sticky"
+text = "Theo."
 
 [connection signal="animation_finished" from="AnimationPlayer" to="AnimationPlayer" method="_on_animation_finished"]
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]

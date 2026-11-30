@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://5hqkhvq7w5ii"]
+
+[ext_resource type="Script" uid="uid://bkiora1udaont" path="res://scripts/respawn_trigger.gd" id="1_202dl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gjug"]
+
+[node name="RespawnTrigger" type="Node2D" unique_id=2112596398]
+script = ExtResource("1_202dl")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=998239428]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1802616749]
+position = Vector2(633, 212.99998)
+scale = Vector2(7.4052334, 2.3039808)
+shape = SubResource("RectangleShape2D_4gjug")
+
+[node name="RespawnPoint" type="Node2D" parent="." unique_id=755338940]
+position = Vector2(329, -130)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -16,8 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://bvhewgw3k6p0i" path="res://assets/madeline_walk/theo_switch_left.png" id="7_q13i1"]
 [ext_resource type="Texture2D" uid="uid://77kumho1jiip" path="res://assets/madeline_walk/switch_left.png" id="7_urp6f"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e2o6t"]
-radius = 6.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_03j2d"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_88fn4"]
 animations = [{
@@ -117,7 +116,8 @@ collision_layer = 2
 script = ExtResource("1_i3pqv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCharacterBody2D" unique_id=497661735]
-shape = SubResource("CapsuleShape2D_e2o6t")
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_03j2d")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="PlayerCharacterBody2D" unique_id=1308826379]
 position = Vector2(0.99999994, -2.9999998)
