@@ -1,132 +1,230 @@
 [gd_scene format=3 uid="uid://dejma3kordobs"]
 
 [ext_resource type="Script" uid="uid://duskeml10ishh" path="res://scripts/opening.gd" id="1_t1vvf"]
-[ext_resource type="Texture2D" uid="uid://dw50akirqnd3l" path="res://assets/temp_opening.png" id="1_wxlvm"]
 [ext_resource type="Script" uid="uid://bcwdk22cf8ik2" path="res://world_scenes/opening_animation.gd" id="2_ekojh"]
 [ext_resource type="Script" uid="uid://de3vmq3r8fchp" path="res://scripts/shakeable_camera.gd" id="2_x516v"]
 [ext_resource type="Texture2D" uid="uid://dlywk7qjgjlen" path="res://assets/square.png" id="3_00g61"]
 [ext_resource type="Texture2D" uid="uid://cgpu8jgvjp86n" path="res://assets/stars.png" id="6_hueet"]
 [ext_resource type="Script" uid="uid://d3bbsgroc2ioj" path="res://scripts/opening_parallax_background.gd" id="6_yygq3"]
+[ext_resource type="Texture2D" uid="uid://bwoggaf4b5fx6" path="res://assets/saucer_sprite.png" id="7_yygq3"]
+[ext_resource type="Texture2D" uid="uid://cchvhvhwxkxox" path="res://assets/see_in_saucer.png" id="8_uins2"]
+[ext_resource type="Texture2D" uid="uid://cuqhvuaiywmuu" path="res://assets/paper square.png" id="9_v4ci2"]
+[ext_resource type="Texture2D" uid="uid://deocrjth2dssy" path="res://assets/in_which_we_collide.png" id="10_63hb4"]
+[ext_resource type="Texture2D" uid="uid://ny4mdr0eigrc" path="res://assets/esplode.png" id="11_nndun"]
 
 [sub_resource type="Animation" id="Animation_wxlvm"]
 length = 0.001
-tracks/0/type = "value"
+tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Camera2D:zoom")
+tracks/0/path = NodePath("SaucerSprite:offset:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(3.485, 3.485)]
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
 }
-tracks/1/type = "value"
+tracks/1/type = "bezier"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Camera2D:position")
+tracks/1/path = NodePath("SaucerSprite:offset:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-382, -6)]
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-20, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Square:modulate:a")
+tracks/2/path = NodePath("SaucerSprite:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0.0]
+"update": 0,
+"values": [Vector2(-303, 0)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("TempOpening:position")
+tracks/3/path = NodePath("UI:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(25, 8.15)]
+"values": [Vector2(0, 0)]
 }
-tracks/4/type = "value"
+tracks/4/type = "bezier"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("TempOpening:offset")
+tracks/4/path = NodePath("Camera2D:position:x")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-382, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Camera2D:position:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-3, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Square:modulate:a")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Camera2D:zoom:x")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(3.485, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/8/type = "bezier"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Camera2D:zoom:y")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(3.485, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("ParallaxBackground:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_ekojh"]
 resource_name = "opening_camera"
-length = 17.6
-capture_included = true
+length = 47.166668
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Camera2D:position")
-tracks/0/interp = 1
+tracks/0/path = NodePath("UI:position")
+tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.4576406, 4.1, 5.1666665, 7.1666665, 8.35176, 10.264378, 11.220686, 13.276002, 14.248248, 16.266666, 17.506851),
-"transitions": PackedFloat32Array(0.2871746, 0.2871746, 0.2871746, 0.2871746, 0.2871746, 0.28, 0.28, 0.28, 0.28, 0.28, 1.3788824, 10.556067),
-"update": 2,
-"values": [Vector2(-382, -3), Vector2(-281, -8), Vector2(-281, -8), Vector2(-133, -6), Vector2(-133, -6), Vector2(1, -5), Vector2(1, -5), Vector2(158, -5), Vector2(158, -5), Vector2(324, -7), Vector2(324, -7), Vector2(318, -31)]
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-281, 0)]
 }
-tracks/1/type = "value"
+tracks/1/type = "bezier"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Camera2D:zoom")
+tracks/1/path = NodePath("Camera2D:position:x")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(16.358107, 17.506851),
-"transitions": PackedFloat32Array(1, 0.19614607),
-"update": 0,
-"values": [Vector2(3.485, 3.485), Vector2(24.985, 24.985)]
+"handle_modes": PackedInt32Array(3, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2),
+"points": PackedFloat32Array(-382, -0.60833335, -22.5, 0.60833335, 22.5, -257, -0.58888894, -20.511497, 0.0055555506, 0.1935045, -257.77, -0.00555559, 23.000084, 0.0055555506, -22.99992, -276, -0.016666692, 46.000004, 0, 0, -276, -0.016666692, 46.000004, 0, 0, -276, 0, 0, 0, 0, -320, -0.10277526, 7.333334, 0, 0, -320, -0.5489335, 0, 0, 0, -207, -0.13934469, -18.833334, 0, 0, -207, -0.7669797, 0, 0, 0, 74, -0.060776077, -46.833336, 0, 0, 74, -0.37162465, 0, 0, 0, 193, -0.038888615, -19.833334, 0, 0, 193, -0.22559993, 0, 0, 0, 55, -0.029955864, 23, 0, 0, 55, -0.19444466, 0, 0, 0, 135, -0.08734417, -13.333334, 0, 0, 135, -0.1629378, 0, 0, 0, 203.835, -0.07428869, -11.472502, 0, 0, 203.835, -0.31111145, 0, 0, 0, 55, -0.083333336, 0, 0, 0, 75, -0.11111133, -3.3333335, 0, 0, 201, -0.1993669, -21.000002, 0, 0, 201, -0.6500003, 0, 0, 0, 628, -0.14597003, -71.166664, 0, 0),
+"times": PackedFloat32Array(0, 3.5333335, 3.5666668, 3.6000001, 3.6333334, 10.266666, 10.883318, 14.176919, 14.575125, 20.485447, 20.766666, 23.233448, 23.466778, 25.390846, 25.770584, 27.81389, 28.337955, 30.082249, 30.52798, 31.827982, 32.524178, 35.594646, 36.12418, 40.02418, 40.9)
 }
-tracks/2/type = "value"
+tracks/2/type = "bezier"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Square:modulate:a")
+tracks/2/path = NodePath("Camera2D:position:y")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(16.833334, 17.433332),
+"handle_modes": PackedInt32Array(3, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2),
+"points": PackedFloat32Array(0, -0.60833335, 1.75, 0.60833335, -1.75, 0, -0.58888894, 0, 0.0055555506, 0, 0, -0.00555559, -18.833403, 0.0055555506, 18.833267, 226, -0.016666692, -37.66667, 0, 0, 226, -0.016666692, -37.66667, 0, 0, 226, 0, 0, 0, 0, 351, -0.10277526, -20.833334, 0, 0, 351, -0.5489335, 0, 0, 0, 340, -0.13934469, 1.8333334, 0, 0, 340, -0.7669797, 0, 0, 0, 213, -0.060776077, 21.166668, 0, 0, 213, -0.37162465, 0, 0, 0, 209, -0.038888615, 0.6666667, 0, 0, 209, -0.22559993, 0, 0, 0, 298, -0.029955864, -14.833333, 0, 0, 298, -0.19444466, 0, 0, 0, 293, -0.08734417, 0.8333334, 0, 0, 293, -0.1629378, 0, 0, 0, 293, -0.07428869, 0, 0, 0, 293, -0.31111145, 0, 0, 0, 387, -0.083333336, 0, 0, 0, 378, -0.11111133, 1.5000001, 0, 0, 378, -0.1993669, 0, 0, 0, 378, -0.6500003, 0, 0, 0, 291, -0.14597003, 14.500001, 0, 0),
+"times": PackedFloat32Array(0, 3.5333335, 3.5666668, 3.6000001, 3.6333334, 10.266666, 10.883318, 14.176919, 14.575125, 20.485447, 20.766666, 23.233448, 23.466778, 25.390846, 25.770584, 27.81389, 28.337955, 30.082249, 30.52798, 31.827982, 32.524178, 35.594646, 36.12418, 40.02418, 40.9)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Square:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 2, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.03333336, -0.25, 0.03333336, 0.25, 1, -0.01666665, 0, 0, 0, 0, -0.04444444, 0.16666667, 0, 0, 0, -1.1302576, 0, 0, 0, 1, -0.23942313, -0.16666667, 0, 0),
+"times": PackedFloat32Array(3.1666667, 3.4666667, 3.7333333, 3.9, 46.024178, 47.024178)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera2D:zoom:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(3.485, 0, 0, 0.061111134, 0, 5.07, -0.061111134, -0.19839293, 0.01666665, 0.05410709, 4.999938, -0.01666665, 0.17611176, 0.00021024546, -0.0022216039, 4, 0, 0, 0, 0, 5, -0.010900895, 0, 1.0958781, 0, 4, 0, 0, 0, 0, 5.105, -0.10134157, -0.18416667, 0, 0, 5.105, -0.5489335, 0, 0, 0, 3.575, -0.13934469, 0.255, 0, 0, 4.5, -0.45970154, -0.37877372, 0.045989037, 0.03789293, 6.075, -0.09536298, -0.41666666, 0, 0, 6.075, -0.37160587, 0, 0, 0, 6.075, -0.038888615, 0, 0, 0, 6.79, -0.32067809, -0.2331515, 0.06328964, 0.046015225, 7.75, -0.029955864, -0.2791667, 0, 0, 7.75, -0.19444466, 0, 0, 0, 7, -0.08734417, 0.125, 0, 0, 7, -0.1629378, 0, 0, 0, 7, -0.07428869, 0, 0, 0, 7, -0.31111145, 0, 0, 0, 10.415, -0.083333336, 0, 0, 0, 7, -0.11111133, 0.5691667, 0, 0, 7, -0.1993669, 0, 0, 0, 8, -0.9666672, -0.16666667, 0, 0, 2.46, -0.46111172, 0.9233334, 0, 0),
+"times": PackedFloat32Array(3.1666667, 3.5333335, 3.6333334, 3.634595, 3.7000003, 10.275269, 10.883318, 14.176919, 14.575125, 20.490847, 20.76678, 23.233448, 23.466778, 25.390846, 25.770584, 27.81389, 28.337955, 30.082249, 30.52798, 31.827982, 32.524178, 35.594646, 36.12418, 40.024178, 46.966667)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Camera2D:zoom:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"points": PackedFloat32Array(3.485, 0, 0, 0.061111134, 0, 5.07, -0.061111134, -0.19839293, 0.01666665, 0.05410709, 4.999938, -0.01666665, 0.17611176, 0.00021024546, -0.0022216039, 4, 0, 0, 0, 0, 5, -0.010900895, 0, 1.0958781, 0, 4, 0, 0, 0, 0, 5.105, -0.10134157, -0.18416667, 0, 0, 5.105, -0.5489335, 0, 0, 0, 3.575, -0.13934469, 0.255, 0, 0, 4.5, -0.45970154, -0.37877372, 0.045989037, 0.03789293, 6.075, -0.09536298, -0.41666666, 0, 0, 6.075, -0.37160587, 0, 0, 0, 6.075, -0.038888615, 0, 0, 0, 6.79, -0.32067809, -0.2331515, 0.06328964, 0.046015225, 7.75, -0.029955864, -0.2791667, 0, 0, 7.75, -0.19444466, 0, 0, 0, 7, -0.08734417, 0.125, 0, 0, 7, -0.1629378, 0, 0, 0, 7, -0.07428869, 0, 0, 0, 7, -0.31111145, 0, 0, 0, 10.415, -0.083333336, 0, 0, 0, 7, -0.11111133, 0.5691667, 0, 0, 7, -0.1993669, 0, 0, 0, 8, -0.9666672, -0.16666667, 0, 0, 2.46, -0.46111172, 0.9233334, 0, 0),
+"times": PackedFloat32Array(3.1666667, 3.5333335, 3.6333334, 3.634595, 3.7000003, 10.275269, 10.883318, 14.176919, 14.575125, 20.490847, 20.76678, 23.233448, 23.466778, 25.390846, 25.770584, 27.81389, 28.337955, 30.082249, 30.52798, 31.827982, 32.524178, 35.594646, 36.12418, 40.024178, 46.966667)
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ParallaxBackground:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(3.5333335, 3.6000001),
 "transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.0, 1.0]
+"update": 1,
+"values": [true, false]
 }
 
 [sub_resource type="Animation" id="Animation_hueet"]
 resource_name = "opening_idle"
-length = 1.0323
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("TempOpening:position")
+tracks/0/path = NodePath("SaucerSprite:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.4995, 0.9990001),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(25, 4), Vector2(25, -1.65), Vector2(25, 4)]
+"values": [Vector2(-303, -10), Vector2(-303, -30)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_00g61"]
@@ -136,15 +234,25 @@ _data = {
 &"opening_idle": SubResource("Animation_hueet")
 }
 
+[sub_resource type="GDScript" id="GDScript_uins2"]
+script/source = "extends Sprite2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
 [node name="Opening" type="Node2D" unique_id=672768761]
 script = ExtResource("1_t1vvf")
 
-[node name="TempOpening" type="Sprite2D" parent="." unique_id=1848916655]
-position = Vector2(25, 8.15)
-texture = ExtResource("1_wxlvm")
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=235005604]
-position = Vector2(-382, -6)
+position = Vector2(-382, -3)
 zoom = Vector2(3.485, 3.485)
 script = ExtResource("2_x516v")
 
@@ -155,24 +263,10 @@ script = ExtResource("2_ekojh")
 
 [node name="Square" type="Sprite2D" parent="." unique_id=954004157]
 modulate = Color(1, 1, 1, 0)
-position = Vector2(1123, 17)
-scale = Vector2(2000, 400)
+z_index = 10
+position = Vector2(1123, 41)
+scale = Vector2(7075.672, 2402.9712)
 texture = ExtResource("3_00g61")
-
-[node name="PlayButton" type="Button" parent="." unique_id=1095820776]
-offset_left = -459.0
-offset_top = -34.0
-offset_right = -418.0
-offset_bottom = -3.0
-text = "Play"
-
-[node name="QuitButton" type="Button" parent="." unique_id=1419825429]
-offset_left = -459.0
-offset_top = 5.0
-offset_right = -417.0
-offset_bottom = 36.0
-text = "Quit
-"
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=2054996143]
 scroll_ignore_camera_zoom = true
@@ -225,13 +319,71 @@ texture = ExtResource("6_hueet")
 region_enabled = true
 region_rect = Rect2(0, 0, 10000, 5000)
 
-[node name="TitleLabel" type="Label" parent="." unique_id=1308931666]
-offset_left = -489.0
+[node name="SaucerSprite" type="Sprite2D" parent="." unique_id=182736877]
+position = Vector2(-303, 0)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("7_yygq3")
+offset = Vector2(0, -20)
+
+[node name="SeeInSaucer" type="Sprite2D" parent="." unique_id=1656386759]
+position = Vector2(-268, 287)
+scale = Vector2(0.38833332, 0.38833332)
+texture = ExtResource("8_uins2")
+script = SubResource("GDScript_uins2")
+
+[node name="UI" type="Node2D" parent="." unique_id=2077953447]
+
+[node name="PlayButton" type="Button" parent="UI" unique_id=1095820776]
+offset_left = -478.0
+offset_top = -34.0
+offset_right = -397.0
+offset_bottom = -3.0
+text = "Play"
+
+[node name="QuitButton" type="Button" parent="UI" unique_id=1419825429]
+offset_left = -476.0
+offset_top = 5.0
+offset_right = -399.0
+offset_bottom = 36.0
+text = "Quit
+"
+
+[node name="TitleLabel" type="Label" parent="UI" unique_id=1308931666]
+offset_left = -496.0
 offset_top = -65.0
-offset_right = -371.0
+offset_right = -378.0
 offset_bottom = -42.0
 text = "Theo."
+horizontal_alignment = 1
+
+[node name="PaperSquare" type="Sprite2D" parent="." unique_id=1063845109]
+z_index = -5
+position = Vector2(-269, 288)
+scale = Vector2(0.59805197, 0.7158198)
+texture = ExtResource("9_v4ci2")
+
+[node name="PaperSquare2" type="Sprite2D" parent="." unique_id=297460959]
+z_index = -5
+position = Vector2(137, 290)
+scale = Vector2(0.59805197, 0.73116827)
+texture = ExtResource("9_v4ci2")
+
+[node name="PaperSquare3" type="Sprite2D" parent="." unique_id=793768145]
+z_index = -5
+position = Vector2(627.6841, 290)
+scale = Vector2(0.59805197, 0.73116827)
+texture = ExtResource("9_v4ci2")
+
+[node name="InWhichWeCollide" type="Sprite2D" parent="." unique_id=212594586]
+position = Vector2(138, 289.00006)
+scale = Vector2(0.3916998, 0.3916998)
+texture = ExtResource("10_63hb4")
+
+[node name="Esplode" type="Sprite2D" parent="." unique_id=1508529132]
+position = Vector2(627.68414, 291.00003)
+scale = Vector2(0.39928463, 0.39928463)
+texture = ExtResource("11_nndun")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="AnimationPlayer" method="_on_animation_finished"]
-[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="UI/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="UI/QuitButton" to="." method="_on_quit_button_pressed"]

@@ -11,5 +11,5 @@ func _on_quit_button_pressed() -> void:
 
 
 func _on_play_button_pressed() -> void:
-	cam.shake(3000, 2)
+	cam.shake(150, 10)
 	$"AnimationPlayer".play("opening_camera")
