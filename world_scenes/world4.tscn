@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://cwvpfu2325qo6"]
 
 [ext_resource type="Script" uid="uid://cmmcm1a0drtnb" path="res://scripts/collision_polygon_2d.gd" id="1_f31t4"]
-[ext_resource type="PackedScene" uid="uid://c07c5dmbdt8mc" path="res://player.tscn" id="2_arhcp"]
-[ext_resource type="Script" uid="uid://bkiora1udaont" path="res://scripts/respawn_trigger.gd" id="3_8dvlb"]
+[ext_resource type="PackedScene" uid="uid://ngy5s0gpsn58" path="res://prefabs/0gZone.tscn" id="3_arhcp"]
+[ext_resource type="Script" uid="uid://bkiora1udaont" path="res://scripts/respawn_trigger.gd" id="4_arhcp"]
+[ext_resource type="PackedScene" uid="uid://jdva4uoq7udu" path="res://prefabs/camera_zoom_trigger.tscn" id="5_8dvlb"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gjug"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8dvlb"]
+size = Vector2(25.168966, 20)
 
 [node name="World4" type="Node2D" unique_id=967180841]
 
@@ -12,69 +14,145 @@
 position = Vector2(15, 10)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=324947834]
-position = Vector2(143, -92)
-polygon = PackedVector2Array(403, -10, 396, 350.44006, -208, 339, -210, -5)
+z_index = 2
+position = Vector2(143, -10)
+scale = Vector2(0.98916173, 1)
+polygon = PackedVector2Array(29.317764, -5, 24.776733, 89.82788, -7.0766907, 755, -217.35574, 789, -210, -5)
 script = ExtResource("1_f31t4")
-myColour = Color(0.20723939, 0.38850328, 0.24169517, 1)
+myColour = Color(0.16470589, 0.1882353, 0.24313726, 1)
 
-[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1409843600]
-position = Vector2(1264, -99.06798)
-polygon = PackedVector2Array(-3, 0, 7, 350.44006, -221, 344, -212, -2, -198, -16, -185, -8)
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1128369335]
+position = Vector2(1392, -10)
+scale = Vector2(0.98916173, 1)
+polygon = PackedVector2Array(342.71448, -5, 342.71448, 137, -208.2572, 137, -210, -5)
 script = ExtResource("1_f31t4")
-myColour = Color(0.20723939, 0.38850328, 0.24169517, 1)
+myColour = Color(0.16470589, 0.1882353, 0.24313726, 1)
 
-[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1134005247]
-position = Vector2(904, -101.267975)
-polygon = PackedVector2Array(-3, 0, 7, 350.44006, -221, 344, -212, -2)
+[node name="CollisionPolygon2D8" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1265677059]
+z_index = 2
+position = Vector2(2967, -56)
+scale = Vector2(0.98916173, 1)
+polygon = PackedVector2Array(381.13086, -5, 342.71448, 137, -208.2572, 137, -210, -5)
 script = ExtResource("1_f31t4")
-myColour = Color(0.20723939, 0.38850328, 0.24169517, 1)
+myColour = Color(0.16470589, 0.1882353, 0.24313726, 1)
 
-[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=750749012]
-position = Vector2(830, -460.26797)
-polygon = PackedVector2Array(-82, 307, -84, 319, -112, 319, -115, 307)
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1257033174]
+z_index = 2
+position = Vector2(351.99994, -495)
+scale = Vector2(0.98916173, 1)
+polygon = PackedVector2Array(1313.2333, 177, 1246.5101, 377, -472.24268, 376.99997, -668.2425, 420, -668.2425, -829, 3028.8271, -825, 3028.8271, 262, 2517.283, 262, 2516.272, -349, 753.1631, -344.12964, 274.46802, 8, 273.94897, 176.33954)
 script = ExtResource("1_f31t4")
-myColour = Color(0.20723939, 0.38850328, 0.24169517, 1)
+myColour = Color(0.16470589, 0.1882353, 0.24313726, 1)
 
-[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1825260413]
-position = Vector2(760, -492.26797)
-polygon = PackedVector2Array(-92, 305, -89, 329, -130, 329, -127, 300, -119, 315, -102, 315)
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=572124201]
+z_index = 2
+position = Vector2(2281, -359)
+scale = Vector2(0.98916173, 1)
+polygon = PackedVector2Array(17.18628, -218, 31.3396, 287, -111.20532, 323, -186.01611, 323, -186.01611, 347, -222.41052, 347, -227.59686, -146.69788, -641.95764, -134, -642.87427, -240.07893, -711.7136, -251, -642.9686, -251)
 script = ExtResource("1_f31t4")
-myColour = Color(0.20723939, 0.38850328, 0.24169517, 1)
+myColour = Color(0.16470589, 0.1882353, 0.24313726, 1)
 
-[node name="Player" parent="." unique_id=1563478982 instance=ExtResource("2_arhcp")]
-position = Vector2(284, -189)
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=705780064]
+z_index = 2
+position = Vector2(903, -749)
+scale = Vector2(0.98916173, 1)
+polygon = PackedVector2Array(609.6071, 256, 213.31201, 261, 206.23523, 163, 610.618, 169)
+script = ExtResource("1_f31t4")
+myColour = Color(0.16470589, 0.1882353, 0.24313726, 1)
 
-[node name="RespawnTrigger" type="Node2D" parent="." unique_id=1866966804]
+[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=500430878]
+z_index = 2
+position = Vector2(559, -615)
+scale = Vector2(0.98916173, 1)
+polygon = PackedVector2Array(638.9249, 256, 209.26813, 256, 206.23523, 191, 604.55225, 190, 646.0016, 197, 665.2097, 203)
+script = ExtResource("1_f31t4")
+myColour = Color(0.16470589, 0.1882353, 0.24313726, 1)
+
+[node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1924095201]
+z_index = 2
+position = Vector2(635, -550)
+scale = Vector2(0.12743628, 0.9033177)
+polygon = PackedVector2Array(698.3882, 273.43646, -204.02393, 269.00833, -188.32959, 215.87088, 698.3882, 216)
+script = ExtResource("1_f31t4")
+myColour = Color(0.16470589, 0.1882353, 0.24313726, 1)
+
+[node name="0gZone" parent="." unique_id=1810697687 instance=ExtResource("3_arhcp")]
+position = Vector2(699, -83)
+scale = Vector2(5.2865415, 0.63523144)
+
+[node name="0gZone2" parent="." unique_id=953806059 instance=ExtResource("3_arhcp")]
+position = Vector2(2296.0002, -423)
+scale = Vector2(5.493267, 3.1539924)
+
+[node name="0gZone3" parent="." unique_id=1875922435 instance=ExtResource("3_arhcp")]
+position = Vector2(1553.9999, -685)
+scale = Vector2(1.255, 1.204)
+
+[node name="0gZone4" parent="." unique_id=212852588 instance=ExtResource("3_arhcp")]
+position = Vector2(871.00006, -664.00006)
+scale = Vector2(2.4905696, 1.4002504)
+
+[node name="RespawnTrigger" type="Node2D" parent="." unique_id=903188085]
 position = Vector2(924, -72.06798)
-script = ExtResource("3_8dvlb")
+script = ExtResource("4_arhcp")
 
-[node name="Area2D" type="Area2D" parent="RespawnTrigger" unique_id=146069910]
+[node name="Area2D" type="Area2D" parent="RespawnTrigger" unique_id=1540504244]
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RespawnTrigger/Area2D" unique_id=1016835832]
-position = Vector2(70.00012, 275)
-scale = Vector2(7.4052334, 2.3039808)
-shape = SubResource("RectangleShape2D_4gjug")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RespawnTrigger/Area2D" unique_id=546204695]
+position = Vector2(-228.82886, 490.068)
+scale = Vector2(70.16578, 3.624404)
+shape = SubResource("RectangleShape2D_8dvlb")
 
-[node name="RespawnPoint" type="Node2D" parent="RespawnTrigger" unique_id=1695575335]
-position = Vector2(-90, -66.93202)
+[node name="RespawnPoint" type="Node2D" parent="RespawnTrigger" unique_id=57057435]
+position = Vector2(-894, -56.932022)
 
-[node name="RespawnTrigger2" type="Node2D" parent="." unique_id=1997903645]
-position = Vector2(327, 1)
-script = ExtResource("3_8dvlb")
+[node name="RespawnTrigger2" type="Node2D" parent="." unique_id=157607881]
+position = Vector2(2332, -72)
+script = ExtResource("4_arhcp")
 
-[node name="Area2D" type="Area2D" parent="RespawnTrigger2" unique_id=1689105491]
+[node name="Area2D" type="Area2D" parent="RespawnTrigger2" unique_id=174849889]
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RespawnTrigger2/Area2D" unique_id=1309348654]
-position = Vector2(289.0001, 196.73203)
-scale = Vector2(7.4052334, 2.3039808)
-shape = SubResource("RectangleShape2D_4gjug")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RespawnTrigger2/Area2D" unique_id=2062948667]
+position = Vector2(127, 490.068)
+scale = Vector2(70.16578, 3.624404)
+shape = SubResource("RectangleShape2D_8dvlb")
 
-[node name="RespawnPoint" type="Node2D" parent="RespawnTrigger2" unique_id=761362938]
-position = Vector2(130, -143)
+[node name="RespawnPoint" type="Node2D" parent="RespawnTrigger2" unique_id=201931798]
+position = Vector2(-729, -24)
+
+[node name="CameraZoomTrigger" parent="." unique_id=928118441 instance=ExtResource("5_8dvlb")]
+position = Vector2(1535.0001, -94)
+scale = Vector2(6.4289265, 9.098696)
+metadata/zoom = 0.7
+
+[node name="CameraZoomTrigger3" parent="." unique_id=1294745447 instance=ExtResource("5_8dvlb")]
+position = Vector2(1512, -397)
+scale = Vector2(3.3918812, 10.906219)
+metadata/zoom = 0.7
+
+[node name="CameraZoomTrigger4" parent="." unique_id=1420917108 instance=ExtResource("5_8dvlb")]
+position = Vector2(1297.0001, -685)
+scale = Vector2(3.3565333, 17.483587)
+metadata/zoom = 0.7
+
+[node name="CameraZoomTrigger2" parent="." unique_id=1364577350 instance=ExtResource("5_8dvlb")]
+position = Vector2(1400, -95.999985)
+scale = Vector2(2.1827679, 10.583611)
+metadata/zoom = 2.0
+
+[node name="CameraZoomTrigger5" parent="." unique_id=1395049333 instance=ExtResource("5_8dvlb")]
+position = Vector2(1442, -396.99994)
+scale = Vector2(2.1827679, 10.583611)
+metadata/zoom = 2.0
+
+[node name="CameraZoomTrigger6" parent="." unique_id=599786754 instance=ExtResource("5_8dvlb")]
+position = Vector2(1187.0001, -685)
+scale = Vector2(2.1827679, 14.685082)
+metadata/zoom = 2.0
 
 [connection signal="body_entered" from="RespawnTrigger/Area2D" to="RespawnTrigger" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="RespawnTrigger2/Area2D" to="RespawnTrigger2" method="_on_area_2d_body_entered"]

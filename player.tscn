@@ -113,6 +113,7 @@ metadata/start_with_theo = true
 
 [node name="PlayerCharacterBody2D" type="CharacterBody2D" parent="." unique_id=757085362]
 collision_layer = 2
+floor_max_angle = 1.2217305
 script = ExtResource("1_i3pqv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCharacterBody2D" unique_id=497661735]
