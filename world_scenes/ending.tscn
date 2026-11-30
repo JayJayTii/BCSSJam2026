@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bcjaty5gxn7o6"]
 
 [ext_resource type="Script" uid="uid://b8wse3lq06nh5" path="res://world_scenes/ending.gd" id="1_d6hco"]
+[ext_resource type="Script" uid="uid://d3bbsgroc2ioj" path="res://scripts/opening_parallax_background.gd" id="2_5bqbe"]
 [ext_resource type="Texture2D" uid="uid://cgpu8jgvjp86n" path="res://assets/stars.png" id="6_0fcca"]
 
 [node name="Ending" type="Node2D" unique_id=672768761]
@@ -27,6 +28,7 @@ text = "Quit
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=2054996143]
 scroll_ignore_camera_zoom = true
+script = ExtResource("2_5bqbe")
 
 [node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1033592765]
 motion_scale = Vector2(0.2, 0.2)
